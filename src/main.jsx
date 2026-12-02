@@ -9,6 +9,16 @@ import SpecularSurface from './SpecularSurface.jsx';
 import SiteHeader, { CONTACT_NAV_INDEX, publicAsset } from './SiteHeader.jsx';
 gsap.registerPlugin(ScrollTrigger);
 
+const githubProjects = [
+  {
+    name: 'Desktop Gardening',
+    repository: 'lihaoranleonlee-arch/desktop-gardening-downloads',
+    repositoryUrl: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads',
+    releaseUrl: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/latest',
+    description: '桌面种植应用 · Windows 与 macOS 预览版',
+  },
+];
+
 const projects = [
   { id: '01', type: 'AI PRODUCT · INTERNAL TOOL', title: '企业智选协同平台', summary: '销售选型长期依赖个人经验，产品资料散在 PDF、Excel 和邮件里，对外承诺口径不统一。面向销售、产品、商务、品质 4 类角色，设计“需求录入—规则匹配—推荐理由与风险—人工确认—方案导出—反馈沉淀”闭环。', detail: '设计可解释选型规则：按场景匹配 Top-3 推荐、验证中产品降权、停产产品排除、置信度不足时强制人工复核，避免 AI 直接对外承诺。', tags: ['产品策略', '内部上线', 'AI辅助销售选型'], image: 'project-platform.png', href: 'https://leon-nexus-product-hub.app.workbuddy.host/?sharecode=CPBXQETQHP' },
   { id: '02', type: 'RAG · KNOWLEDGE SYSTEM', title: '企业知识库 AI 助手', summary: '从产品资料治理出发，构建有来源、有边界的企业问答体验。', detail: '规划 AI Agent 问答路径、Prompt 和知识库结构，搭建功能性 Skill，整理统一产品参数口径，给新客一个快速了解公司产品及文化的对话窗口，同时给内部员工一个主观与“企业”对话的渠道。', tags: ['AI Agent', 'RAG', '答疑助手'], image: 'project-knowledge-base.png', href: 'https://leon-nexus-product-hub.app.workbuddy.host/knowledge.html?sharecode=CPBXQETQHP&embed=1' },
@@ -252,6 +262,28 @@ function App() {
         <div className="language-panel"><span className="language-label">LANGUAGES / 语言</span><div><span>英语</span><strong>可作为工作语言</strong></div><div><span>意大利语</span><strong>基础</strong></div></div>
       </section>
       <section className="work section-shell" id="work"><div className="section-label"><span>WORK / 项目</span><span>从问题定义，到体验落地</span></div><div className="section-title"><div><h2>把想法，<em>变成可用的东西。</em></h2></div><span className="title-aside">AI PRODUCT DESIGN<br/>2023 — 2026</span></div>
+        <section className="github-projects" id="github-projects" aria-labelledby="github-projects-title">
+          <h3 id="github-projects-title">GitHub / 项目</h3>
+          <ul className="github-projects-list" role="list">
+            {githubProjects.map(project => (
+              <li className="github-project" key={project.repository}>
+                <div className="github-project-copy">
+                  <h4>{project.name}</h4>
+                  <p>{project.description}</p>
+                  <small>{project.repository}</small>
+                </div>
+                <div className="github-project-actions">
+                  <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
+                    查看仓库 <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                  <a className="github-project-release" href={project.releaseUrl} target="_blank" rel="noopener noreferrer">
+                    下载最新版 <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
         <div className="project-list">{projects.map((p, i) => {
           if (p.steps) {
             const imageUrl = publicAsset(p.image);
