@@ -32,7 +32,11 @@
   transition: translate .25s ease;
 }
 
-.design-image picture { display: block; }
+.design-image picture {
+  display: block;
+  border-radius: inherit;
+  overflow: hidden;
+}
 
 .design-image img {
   display: block;
