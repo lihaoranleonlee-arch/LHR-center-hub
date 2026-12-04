@@ -13,8 +13,10 @@ const githubProjects = [
   {
     name: 'Desktop Gardening',
     repository: 'lihaoranleonlee-arch/desktop-gardening-downloads',
-    repositoryUrl: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads',
-    releaseUrl: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/latest',
+    version: 'V1.5',
+    updatedOn: '2026-12-04',
+    releaseUrl: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/tag/v1.5',
+    downloadUrl: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/download/v1.5/Desktop-Gardening-V1.5-Setup.exe',
     description: '桌面种植应用 · Windows 与 macOS 预览版',
   },
 ];
@@ -268,15 +270,21 @@ function App() {
             {githubProjects.map(project => (
               <li className="github-project" key={project.repository}>
                 <div className="github-project-copy">
-                  <h4>{project.name}</h4>
+                  <div className="github-project-heading">
+                    <h4>{project.name}</h4>
+                    {project.version && <span className="github-project-version">{project.version}</span>}
+                    {project.updatedOn && (
+                      <time dateTime={project.updatedOn}>更新于 {project.updatedOn.replaceAll('-', '')}</time>
+                    )}
+                  </div>
                   <p>{project.description}</p>
                   <small>{project.repository}</small>
                 </div>
                 <div className="github-project-actions">
-                  <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
-                    查看仓库 <ArrowUpRight size={14} aria-hidden="true" />
+                  <a href={project.releaseUrl} target="_blank" rel="noopener noreferrer">
+                    查看发布 <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
-                  <a className="github-project-release" href={project.releaseUrl} target="_blank" rel="noopener noreferrer">
+                  <a className="github-project-release" href={project.downloadUrl} target="_blank" rel="noopener noreferrer" aria-label="下载最新版 Windows 安装包">
                     下载最新版 <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 </div>

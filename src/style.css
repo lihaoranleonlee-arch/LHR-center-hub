@@ -422,6 +422,9 @@
   background:var(--surface);
 }
 .github-project-copy h4{margin:0;font-size:17px;font-weight:500}
+.github-project-heading{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}
+.github-project-version{padding:2px 6px;border:1px solid var(--line);border-radius:5px;color:#efeee9;font:10px/1.25 var(--mono)}
+.github-project-heading time{color:#aeb4b8;font:10px/1.5 var(--mono)}
 .github-project-copy p{margin:3px 0;color:#d2d0c9;font-size:12px;line-height:1.5}
 .github-project-copy small{color:#aeb4b8;font:10px/1.5 var(--mono);overflow-wrap:anywhere}
 .github-project-actions{display:flex;flex-wrap:wrap;gap:8px}
