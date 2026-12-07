@@ -10,6 +10,7 @@ const designProjects = [
     number: '01',
     slug: 'c-pipe',
     title: 'MM S.p.A. · C-Pipe 水壶',
+    navLabel: 'C-Pipe 水壶',
     category: '产品设计',
     purpose: 'C-Pipe 旨在减少一次性塑料水瓶带来的污染，并在设计中考虑欧盟限塑要求。',
     solution: '将管状瓶身弯成字母 C，形成可移动的开口，便于手持，也可以挂在背包或其他设备上。',
@@ -24,6 +25,7 @@ const designProjects = [
     number: '02',
     slug: 'nubomed',
     title: '诺博医疗 · 麻醉药品贴标机',
+    navLabel: '麻醉药品贴标机',
     category: '工业设计',
     purpose: '为诺博医疗设计面向医用麻醉药品的贴标机，填补药品贴标设备的市场空白。',
     solution: '我负责机器主体外观和外置监控摄像头支架的设计，将硬件结构与医护人员的操作流程结合起来。',
@@ -38,6 +40,7 @@ const designProjects = [
     number: '03',
     slug: 'eyespro',
     title: '孩视宝 · “路灯”护眼灯',
+    navLabel: '“路灯”护眼灯',
     category: '工业设计',
     purpose: '迭代面向儿童和青少年的“路灯”系列，为阅读和学习提供适合长时间使用的照明。',
     solution: '以双光源台灯作为系列的差异化方向。我重新设计了产品的安装方式，以降低包装和生产成本。',
@@ -52,6 +55,7 @@ const designProjects = [
     number: '04',
     slug: 'rotaliana-oo',
     title: 'Rotaliana · O&O 壁挂灯',
+    navLabel: 'O&O 壁挂灯',
     category: '工业设计',
     purpose: '为意大利灯具品牌 Rotaliana 探索现代卧室的辅助照明，让壁挂灯能搭配不同风格和色调的空间。',
     solution: '采用双端可折叠支架和可旋转的圆形主柱，方便调整灯头角度。底座材质可根据室内风格定制。',
@@ -110,6 +114,7 @@ const designProjects = [
     number: '07',
     slug: 'desktop-gardening',
     title: 'Desktop Gardening｜桌面热植花园',
+    navLabel: '桌面热植花园',
     category: 'AI 产品设计',
     version: 'V1.5 · 持续更新',
     purpose: '一款面向 Windows 和 macOS 的像素风桌面植物养成应用。',
@@ -184,14 +189,16 @@ function DesignImage({ project, image, cover = false, eager = false }) {
 
 function DesignProject({ project, eager }) {
   const cover = <DesignImage project={project} image={project.cover} cover eager={eager} />;
+  const titleId = `${project.slug}-title`;
   return (
-    <article className={project.imageDimensions ? 'design-project design-project--portrait' : 'design-project'} aria-labelledby={project.slug}>
+    <article id={project.slug} tabIndex={-1} aria-labelledby={titleId}
+      className={project.imageDimensions ? 'design-project design-project--portrait' : 'design-project'}>
       <div className="project-card design-project-main">
         {project.imageDimensions ? <div className="design-portrait-cover">{cover}</div> : cover}
         <div className="project-content design-project-copy">
           <header className="project-heading">
             <p className="design-project-label">{project.number} / {project.category}</p>
-            <h2 id={project.slug}>{project.title}</h2>
+            <h2 id={titleId}>{project.title}</h2>
             {project.recognition && <p className="design-project-recognition">{project.recognition}</p>}
             {project.version && <p className="design-project-version">{project.version}</p>}
           </header>
@@ -241,7 +248,7 @@ function DesignProject({ project, eager }) {
 function DesignPage() {
   useLayoutEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1));
-    target?.closest('.design-project')?.scrollIntoView({ behavior: 'instant' });
+    target?.scrollIntoView({ behavior: 'instant' });
   }, []);
 
   return (
@@ -262,6 +269,18 @@ function DesignPage() {
             </ol>
           </section>
         )}
+        <nav className="design-project-index" id="project-index" aria-label="设计项目快捷导航">
+          <ul role="list">
+            {designProjects.map(project => (
+              <li key={project.slug}>
+                <a href={`#${project.slug}`}>
+                  <span>{project.number}</span>
+                  {project.navLabel ?? project.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <footer className="design-footer">
           <a href={publicAsset('#work')}>返回 WORK / 项目 <ArrowUpRight size={14} /></a>
           <small>© 2026 LEON HAORAN LI</small>
