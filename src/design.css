@@ -342,7 +342,12 @@
 }
 
 @media (min-width: 641px) {
-  .design-chapter--installation .design-gallery { column-gap: clamp(24px, 4.5vw, 64px); }
+  .design-chapter--installation .design-gallery {
+    --installation-gap: clamp(24px, 4.5vw, 64px);
+    width: calc((200% + var(--installation-gap)) / 3);
+    margin-inline: auto;
+    column-gap: var(--installation-gap);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
