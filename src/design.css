@@ -216,7 +216,10 @@
   font: 11px/1.4 var(--mono);
 }
 
-.design-project-index { margin-block: clamp(26px, 4vw, 48px) 12px; }
+.design-project-index {
+  position: relative;
+  margin-block: clamp(26px, 4vw, 48px) 12px;
+}
 .design-project-index ul {
   display: flex;
   flex-wrap: wrap;
@@ -228,17 +231,64 @@
 .design-project-index a {
   display: flex;
   align-items: center;
-  gap: 7px;
   min-height: 44px;
-  padding-inline: 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
   font-size: 12px;
   line-height: 1.35;
 }
-.design-project-index a span { color: #aeb4b8; font: 10px/1 var(--mono); }
+.design-index-number {
+  display: grid;
+  width: 42px;
+  place-items: center;
+  color: #aeb4b8;
+  font: 11px/1 var(--mono);
+}
+.design-index-preview {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+.design-index-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.design-index-copy > span { margin-right: 12px; }
+.design-index-category { color: #aeb4b8; font-size: 10px; font-weight: 300; }
+.design-project-index a:is(:hover, :focus-visible) .design-index-preview {
+  grid-template-columns: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
 .design-project-index a:hover { background: var(--surface); border-color: #717773; }
 .design-project-index a:focus-visible { outline: 2px solid #d9dcdd; outline-offset: 2px; }
+
+@media (max-width: 740px) {
+  .design-index-preview {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 6px);
+    left: 0;
+    z-index: 1;
+    grid-template-columns: 1fr;
+    visibility: hidden;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .design-index-copy { white-space: normal; }
+  .design-index-copy > span { margin-right: 0; }
+  .design-project-index a:is(:hover, :focus-visible) .design-index-preview { visibility: visible; }
+}
+
+@media (min-width: 741px) and (prefers-reduced-motion: no-preference) {
+  .design-index-preview { transition: grid-template-columns 220ms ease, opacity 160ms ease; }
+}
 
 .design-footer {
   display: flex;
