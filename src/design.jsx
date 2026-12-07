@@ -110,7 +110,7 @@ const designProjects = [
     number: '07',
     slug: 'desktop-gardening',
     title: 'Desktop Gardening｜桌面热植花园',
-    category: 'UX 产品设计',
+    category: 'AI 产品设计',
     version: 'V1.5 · 持续更新',
     purpose: '一款面向 Windows 和 macOS 的像素风桌面植物养成应用。',
     solution: '挑选喜欢的热带观叶植物，通过浇水和施肥养护，用花架、吊杆和地面摆位布置桌面花园。紧凑的悬浮窗口支持拖动和置顶，也可以收起养护面板，仅保留植物展示。',
@@ -154,8 +154,8 @@ const designImageSizes = {
   cover: '(max-width: 850px) calc(100vw - 44px), min(48vw, 810px)',
   wide: '(max-width: 850px) calc(100vw - 44px), min(88vw, 1480px)',
   gallery: '(max-width: 560px) calc(100vw - 44px), (max-width: 850px) calc(50vw - 29px), min(44vw - 7px, 733px)',
-  portraitCover: 'min(100vw - 44px, 380px)',
-  portraitGallery: '(max-width: 560px) calc(100vw - 44px), (max-width: 850px) calc(50vw - 29px), min(29vw - 9px, 484px)',
+  portraitCover: 'min(100vw - 44px, 300px)',
+  portraitGallery: '(max-width: 850px) min(42vw - 18px, 180px), min(17.6vw - 8px, 230px)',
 };
 
 function DesignImage({ project, image, cover = false, eager = false }) {

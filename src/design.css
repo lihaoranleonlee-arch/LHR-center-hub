@@ -116,8 +116,37 @@
 .design-gallery-wide { grid-column: 1 / -1; }
 
 .design-project--portrait .design-project-main > .design-image {
-  width: min(100%, 380px);
+  width: min(100%, 300px);
   justify-self: center;
+}
+
+.design-project--portrait .design-project-copy { gap: 12px; }
+.design-project--portrait .design-project-notes { gap: 8px; }
+.design-project--portrait .design-project-notes div { padding-top: 8px; }
+.design-project--portrait .design-chapter { margin-top: clamp(18px, 2.5vw, 30px); }
+.design-project--portrait .design-chapter h3 { margin-bottom: 10px; }
+
+.design-project--portrait .design-chapter .design-gallery {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: min(calc((100% - 40px) / 5), 230px);
+  gap: 10px;
+}
+
+.design-project--portrait .design-gallery .design-image { background: transparent; }
+.design-project--portrait .design-gallery .design-image-label {
+  position: static;
+  display: block;
+  padding: 6px 0 0;
+  background: transparent;
+  color: #aeb4b8;
+}
+.design-project--portrait .design-gallery .design-image-open {
+  top: 8px;
+  right: 8px;
+  bottom: auto;
+  width: 28px;
+  height: 28px;
 }
 
 .project-heading .design-project-version {
@@ -144,7 +173,19 @@
 .design-project-features dd { margin: 0; color: #c0bfb7; font-size: 12px; line-height: 1.65; }
 
 @media (min-width: 851px) {
-  .design-project--portrait .design-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .design-project--portrait .design-project-main { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+}
+
+@media (max-width: 850px) {
+  .design-project--portrait .design-chapter .design-gallery {
+    grid-auto-columns: min(42%, 180px);
+    overflow-x: auto;
+    padding: 6px 6px 8px;
+    margin: -6px -6px 0;
+    scroll-padding-inline: 6px;
+    scroll-snap-type: x proximity;
+  }
+  .design-project--portrait .design-gallery > li { scroll-snap-align: start; }
 }
 
 @media (max-width: 400px) {
