@@ -141,13 +141,13 @@ const designProjects = [
         images: [
           {
             file: '07-windows-install.png',
-            dimensions: { width: 1440, height: 992 },
+            dimensions: { width: 1440, height: 896 },
             widths: [720, 1440],
             alt: 'Windows 安装指南：从 GitHub 发布页下载 V1.5 安装包，关闭正在运行的旧版后双击安装，再通过桌面花盆图标启动。也可解压免安装 ZIP 后运行 DesktopGardening.exe。',
           },
           {
             file: '08-macos-install.png',
-            dimensions: { width: 1440, height: 992 },
+            dimensions: { width: 1440, height: 896 },
             widths: [720, 1440],
             alt: 'macOS 安装指南：适用于 macOS 13 或更新版本，支持 Apple 芯片和 Intel。从 GitHub 发布页下载 V1.5 ZIP 并解压，将应用拖入「应用程序」，随后双击打开或用 Spotlight 搜索启动。',
           },

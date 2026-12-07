@@ -341,6 +341,10 @@
   .design-chapter--installation .design-gallery { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (min-width: 641px) {
+  .design-chapter--installation .design-gallery { column-gap: clamp(24px, 4.5vw, 64px); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .design-page-heading h1 { animation: design-heading-in .8s cubic-bezier(.22, 1, .36, 1) both; }
   @keyframes design-heading-in {
