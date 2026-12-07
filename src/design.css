@@ -217,8 +217,19 @@
 }
 
 .design-project-index {
-  position: relative;
+  position: sticky;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 5;
+  width: fit-content;
+  max-width: 100%;
   margin-block: clamp(26px, 4vw, 48px) 12px;
+  padding: 5px;
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+  background: rgba(23, 24, 21, .94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 20px #0005;
 }
 .design-project-index ul {
   display: flex;
@@ -268,6 +279,16 @@
 .design-project-index a:focus-visible { outline: 2px solid #d9dcdd; outline-offset: 2px; }
 
 @media (max-width: 740px) {
+  .design-project-index {
+    width: min(100%, 350px);
+    margin-inline: auto;
+  }
+  .design-project-index ul {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .design-index-number { width: 100%; }
   .design-index-preview {
     position: absolute;
     right: 0;
