@@ -114,12 +114,6 @@ const designProjects = [
     version: 'V1.5 · 持续更新',
     purpose: '一款面向 Windows 和 macOS 的像素风桌面植物养成应用。',
     solution: '挑选喜欢的热带观叶植物，通过浇水和施肥养护，用花架、吊杆和地面摆位布置桌面花园。紧凑的悬浮窗口支持拖动和置顶，也可以收起养护面板，仅保留植物展示。',
-    features: [
-      { title: '植物养成', description: '植物最高可成长至 Lv.100，并随等级更换生长图。叶片会轻微摆动，浇水后会出现水珠和花盆变色效果。' },
-      { title: '在线成长', description: 'V1.5 新增实时时钟和本次养护时长。应用运行且电脑处于唤醒状态时，每在线 2 分钟，健康且未满级的植物各获得 1.5 点成长值。' },
-      { title: '品种收集', description: '花烛、蔓绿绒和秋海棠三组共 15 个品种。升级和每日签到可获得植物币，用于兑换更多植物。新品种将陆续更新。' },
-      { title: '自定义摆放', description: '支持一至三层花架、两种木材外观，以及地面和吊盆展示。可调整每盆植物的位置，最多同时展示 20 盆。' },
-    ],
     update: '修复 Windows 安装程序的问题，新增在线时长显示与植物自动成长，并加入帝王、维塔领带、幽灵飞机、荧光、大王和乌头杂六个品种。',
     imageDimensions: { width: 1080, height: 1440 },
     imageWidths: [540, 1080],
@@ -127,6 +121,12 @@ const designProjects = [
     chapters: [
       {
         title: '应用界面与养护功能',
+        features: [
+          { title: '植物养成', description: '植物最高可成长至 Lv.100，并随等级更换生长图。叶片会轻微摆动，浇水后会出现水珠和花盆变色效果。' },
+          { title: '在线成长', description: 'V1.5 新增实时时钟和本次养护时长。应用运行且电脑处于唤醒状态时，每在线 2 分钟，健康且未满级的植物各获得 1.5 点成长值。' },
+          { title: '品种收集', description: '花烛、蔓绿绒和秋海棠三组共 15 个品种。升级和每日签到可获得植物币，用于兑换更多植物。新品种将陆续更新。' },
+          { title: '自定义摆放', description: '支持一至三层花架、两种木材外观，以及地面和吊盆展示。可调整每盆植物的位置，最多同时展示 20 盆。' },
+        ],
         images: [
           { file: '02.png', label: '02 / 应用界面', alt: '悬浮花园和可折叠的植物养护面板' },
           { file: '03.png', label: '03 / 在线成长', alt: '在线养护计时和植物成长值规则' },
@@ -154,7 +154,7 @@ const designImageSizes = {
   cover: '(max-width: 850px) calc(100vw - 44px), min(48vw, 810px)',
   wide: '(max-width: 850px) calc(100vw - 44px), min(88vw, 1480px)',
   gallery: '(max-width: 560px) calc(100vw - 44px), (max-width: 850px) calc(50vw - 29px), min(44vw - 7px, 733px)',
-  portraitCover: '(max-width: 850px) min(100vw - 44px, 300px), min(38vw, 660px)',
+  portraitCover: '(max-width: 560px) min(100vw - 44px, 250px), (max-width: 850px) min(35vw, 230px), min(23vw, 280px)',
   portraitGallery: '(max-width: 850px) min(42vw - 18px, 180px), min(17.6vw - 8px, 230px)',
 };
 
@@ -202,16 +202,6 @@ function DesignProject({ project, eager }) {
             <div><dt>设计方案</dt><dd>{project.solution}</dd></div>
           </dl>
           {project.english && <p className="design-english" lang="en">{project.english}</p>}
-          {project.features && (
-            <section className="design-project-features">
-              <h3>项目功能</h3>
-              <dl>
-                {project.features.map(feature => (
-                  <div key={feature.title}><dt>{feature.title}</dt><dd>{feature.description}</dd></div>
-                ))}
-              </dl>
-            </section>
-          )}
           {project.update && (
             <dl className="design-project-notes">
               <div><dt>V1.5 更新</dt><dd>{project.update}</dd></div>
@@ -227,6 +217,13 @@ function DesignProject({ project, eager }) {
       {project.chapters?.map(chapter => (
         <section className="design-chapter" key={chapter.title}>
           <h3>{chapter.title}</h3>
+          {chapter.features && (
+            <dl className="design-project-features">
+              {chapter.features.map(feature => (
+                <div key={feature.title}><dt>{feature.title}</dt><dd>{feature.description}</dd></div>
+              ))}
+            </dl>
+          )}
           <ul className="design-gallery" role="list">
             {chapter.images.map(image => (
               <li className={image.wide ? 'design-gallery-wide' : undefined} key={image.file}>
