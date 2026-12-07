@@ -115,9 +115,9 @@
 .design-chapter .design-gallery { margin: 0; padding: 0; list-style: none; }
 .design-gallery-wide { grid-column: 1 / -1; }
 
-.design-project--portrait .design-project-main > .design-image {
+.design-portrait-cover > .design-image {
   width: min(100%, 300px);
-  justify-self: center;
+  margin-inline: auto;
 }
 
 .design-project--portrait .design-project-copy { gap: 12px; }
@@ -173,7 +173,13 @@
 .design-project-features dd { margin: 0; color: #c0bfb7; font-size: 12px; line-height: 1.65; }
 
 @media (min-width: 851px) {
-  .design-project--portrait .design-project-main { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+  .design-project--portrait .design-project-main {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    align-items: stretch;
+  }
+  .design-portrait-cover { container-type: size; }
+  .design-portrait-cover > .design-image { width: min(100%, 75cqh); }
+  .design-portrait-cover > .design-image:hover { translate: none; }
 }
 
 @media (max-width: 850px) {

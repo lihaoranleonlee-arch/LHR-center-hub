@@ -154,7 +154,7 @@ const designImageSizes = {
   cover: '(max-width: 850px) calc(100vw - 44px), min(48vw, 810px)',
   wide: '(max-width: 850px) calc(100vw - 44px), min(88vw, 1480px)',
   gallery: '(max-width: 560px) calc(100vw - 44px), (max-width: 850px) calc(50vw - 29px), min(44vw - 7px, 733px)',
-  portraitCover: 'min(100vw - 44px, 300px)',
+  portraitCover: '(max-width: 850px) min(100vw - 44px, 300px), min(38vw, 660px)',
   portraitGallery: '(max-width: 850px) min(42vw - 18px, 180px), min(17.6vw - 8px, 230px)',
 };
 
@@ -183,10 +183,11 @@ function DesignImage({ project, image, cover = false, eager = false }) {
 }
 
 function DesignProject({ project, eager }) {
+  const cover = <DesignImage project={project} image={project.cover} cover eager={eager} />;
   return (
     <article className={project.imageDimensions ? 'design-project design-project--portrait' : 'design-project'} aria-labelledby={project.slug}>
       <div className="project-card design-project-main">
-        <DesignImage project={project} image={project.cover} cover eager={eager} />
+        {project.imageDimensions ? <div className="design-portrait-cover">{cover}</div> : cover}
         <div className="project-content design-project-copy">
           <header className="project-heading">
             <p className="design-project-label">{project.number} / {project.category}</p>
