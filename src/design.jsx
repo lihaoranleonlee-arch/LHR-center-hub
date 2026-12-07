@@ -137,9 +137,20 @@ const designProjects = [
       },
       {
         title: '安装指南',
+        layout: 'installation',
         images: [
-          { file: '07.png', label: '07 / Windows 安装', alt: 'Windows 版下载安装和首次运行步骤' },
-          { file: '08.png', label: '08 / macOS 安装', alt: 'macOS 版下载安装和首次运行步骤' },
+          {
+            file: '07-windows-install.png',
+            dimensions: { width: 1440, height: 992 },
+            widths: [720, 1440],
+            alt: 'Windows 安装指南：从 GitHub 发布页下载 V1.5 安装包，关闭正在运行的旧版后双击安装，再通过桌面花盆图标启动。也可解压免安装 ZIP 后运行 DesktopGardening.exe。',
+          },
+          {
+            file: '08-macos-install.png',
+            dimensions: { width: 1440, height: 992 },
+            widths: [720, 1440],
+            alt: 'macOS 安装指南：适用于 macOS 13 或更新版本，支持 Apple 芯片和 Intel。从 GitHub 发布页下载 V1.5 ZIP 并解压，将应用拖入「应用程序」，随后双击打开或用 Spotlight 搜索启动。',
+          },
         ],
       },
     ],
@@ -162,9 +173,9 @@ function DesignImage({ project, image, cover = false, eager = false }) {
   const path = `design/${project.slug}/${image.file}`;
   const url = publicAsset(path);
   const stem = path.slice(0, path.lastIndexOf('.'));
-  const webpSources = (project.imageWidths ?? designImageWidths)
+  const webpSources = (image.widths ?? project.imageWidths ?? designImageWidths)
     .map(width => `${publicAsset(`${stem}-${width}.webp`)} ${width}w`).join(', ');
-  const { width, height } = project.imageDimensions ?? { width: 1920, height: 1080 };
+  const { width, height } = image.dimensions ?? project.imageDimensions ?? { width: 1920, height: 1080 };
   const sizes = width < height
     ? designImageSizes[cover ? 'portraitCover' : 'portraitGallery']
     : designImageSizes[cover ? 'cover' : image.wide ? 'wide' : 'gallery'];
@@ -215,7 +226,7 @@ function DesignProject({ project, eager }) {
         </div>
       )}
       {project.chapters?.map(chapter => (
-        <section className="design-chapter" key={chapter.title}>
+        <section className={chapter.layout === 'installation' ? 'design-chapter design-chapter--installation' : 'design-chapter'} key={chapter.title}>
           <h3>{chapter.title}</h3>
           {chapter.features && (
             <dl className="design-project-features">
