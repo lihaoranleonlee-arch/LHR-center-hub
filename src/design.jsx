@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowUpRight } from 'lucide-react';
 import './style.css';
@@ -105,6 +106,44 @@ const designProjects = [
       },
     ],
   },
+  {
+    number: '07',
+    slug: 'desktop-gardening',
+    title: 'Desktop Gardening｜桌面热植花园',
+    category: 'UX 产品设计',
+    version: 'V1.5 · 持续更新',
+    purpose: '一款面向 Windows 和 macOS 的像素风桌面植物养成应用。',
+    solution: '挑选喜欢的热带观叶植物，通过浇水和施肥养护，用花架、吊杆和地面摆位布置桌面花园。紧凑的悬浮窗口支持拖动和置顶，也可以收起养护面板，仅保留植物展示。',
+    features: [
+      { title: '植物养成', description: '植物最高可成长至 Lv.100，并随等级更换生长图。叶片会轻微摆动，浇水后会出现水珠和花盆变色效果。' },
+      { title: '在线成长', description: 'V1.5 新增实时时钟和本次养护时长。应用运行且电脑处于唤醒状态时，每在线 2 分钟，健康且未满级的植物各获得 1.5 点成长值。' },
+      { title: '品种收集', description: '花烛、蔓绿绒和秋海棠三组共 15 个品种。升级和每日签到可获得植物币，用于兑换更多植物。新品种将陆续更新。' },
+      { title: '自定义摆放', description: '支持一至三层花架、两种木材外观，以及地面和吊盆展示。可调整每盆植物的位置，最多同时展示 20 盆。' },
+    ],
+    update: '修复 Windows 安装程序的问题，新增在线时长显示与植物自动成长，并加入帝王、维塔领带、幽灵飞机、荧光、大王和乌头杂六个品种。',
+    imageDimensions: { width: 1080, height: 1440 },
+    imageWidths: [540, 1080],
+    cover: { file: '01.png', alt: '桌面热植花园首图，像素风热带植物摆放在木质花架上' },
+    chapters: [
+      {
+        title: '应用界面与养护功能',
+        images: [
+          { file: '02.png', label: '02 / 应用界面', alt: '悬浮花园和可折叠的植物养护面板' },
+          { file: '03.png', label: '03 / 在线成长', alt: '在线养护计时和植物成长值规则' },
+          { file: '04.png', label: '04 / 植物养成', alt: '不同等级的生长图与浇水施肥规则' },
+          { file: '05.png', label: '05 / 新版植物图鉴', alt: 'V1.5 新增的六种热带观叶植物' },
+          { file: '06.png', label: '06 / 花架与摆放', alt: '多层花架、木材外观和植物摆放示例' },
+        ],
+      },
+      {
+        title: '安装指南',
+        images: [
+          { file: '07.png', label: '07 / Windows 安装', alt: 'Windows 版下载安装和首次运行步骤' },
+          { file: '08.png', label: '08 / macOS 安装', alt: 'macOS 版下载安装和首次运行步骤' },
+        ],
+      },
+    ],
+  },
 ];
 
 const reservedSlots = Array.from({ length: 6 }, (_, index) => String(index + 1).padStart(2, '0'))
@@ -115,20 +154,26 @@ const designImageSizes = {
   cover: '(max-width: 850px) calc(100vw - 44px), min(48vw, 810px)',
   wide: '(max-width: 850px) calc(100vw - 44px), min(88vw, 1480px)',
   gallery: '(max-width: 560px) calc(100vw - 44px), (max-width: 850px) calc(50vw - 29px), min(44vw - 7px, 733px)',
+  portraitCover: 'min(100vw - 44px, 380px)',
+  portraitGallery: '(max-width: 560px) calc(100vw - 44px), (max-width: 850px) calc(50vw - 29px), min(29vw - 9px, 484px)',
 };
 
 function DesignImage({ project, image, cover = false, eager = false }) {
   const path = `design/${project.slug}/${image.file}`;
   const url = publicAsset(path);
-  const stem = path.replace(/\.jpg$/, '');
-  const webpSources = designImageWidths.map(width => `${publicAsset(`${stem}-${width}.webp`)} ${width}w`).join(', ');
-  const sizes = designImageSizes[cover ? 'cover' : image.wide ? 'wide' : 'gallery'];
+  const stem = path.slice(0, path.lastIndexOf('.'));
+  const webpSources = (project.imageWidths ?? designImageWidths)
+    .map(width => `${publicAsset(`${stem}-${width}.webp`)} ${width}w`).join(', ');
+  const { width, height } = project.imageDimensions ?? { width: 1920, height: 1080 };
+  const sizes = width < height
+    ? designImageSizes[cover ? 'portraitCover' : 'portraitGallery']
+    : designImageSizes[cover ? 'cover' : image.wide ? 'wide' : 'gallery'];
   return (
     <a className="design-image" href={url} target="_blank" rel="noopener"
       aria-label={`在新标签页查看：${image.alt}`}>
       <picture>
         <source type="image/webp" srcSet={webpSources} sizes={eager ? sizes : `auto, ${sizes}`} />
-        <img src={url} alt={image.alt} width="1920" height="1080"
+        <img src={url} alt={image.alt} width={width} height={height}
           loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />
       </picture>
       {image.label && <span className="design-image-label" aria-hidden="true">{image.label}</span>}
@@ -139,7 +184,7 @@ function DesignImage({ project, image, cover = false, eager = false }) {
 
 function DesignProject({ project, eager }) {
   return (
-    <article className="design-project" aria-labelledby={project.slug}>
+    <article className={project.imageDimensions ? 'design-project design-project--portrait' : 'design-project'} aria-labelledby={project.slug}>
       <div className="project-card design-project-main">
         <DesignImage project={project} image={project.cover} cover eager={eager} />
         <div className="project-content design-project-copy">
@@ -147,12 +192,28 @@ function DesignProject({ project, eager }) {
             <p className="design-project-label">{project.number} / {project.category}</p>
             <h2 id={project.slug}>{project.title}</h2>
             {project.recognition && <p className="design-project-recognition">{project.recognition}</p>}
+            {project.version && <p className="design-project-version">{project.version}</p>}
           </header>
           <dl className="design-project-notes">
             <div><dt>设计目标</dt><dd>{project.purpose}</dd></div>
             <div><dt>设计方案</dt><dd>{project.solution}</dd></div>
           </dl>
-          <p className="design-english" lang="en">{project.english}</p>
+          {project.english && <p className="design-english" lang="en">{project.english}</p>}
+          {project.features && (
+            <section className="design-project-features">
+              <h3>项目功能</h3>
+              <dl>
+                {project.features.map(feature => (
+                  <div key={feature.title}><dt>{feature.title}</dt><dd>{feature.description}</dd></div>
+                ))}
+              </dl>
+            </section>
+          )}
+          {project.update && (
+            <dl className="design-project-notes">
+              <div><dt>V1.5 更新</dt><dd>{project.update}</dd></div>
+            </dl>
+          )}
         </div>
       </div>
       {project.gallery && (
@@ -177,6 +238,11 @@ function DesignProject({ project, eager }) {
 }
 
 function DesignPage() {
+  useLayoutEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.closest('.design-project')?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#design-content">跳到正文</a>

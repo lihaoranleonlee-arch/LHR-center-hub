@@ -115,6 +115,42 @@
 .design-chapter .design-gallery { margin: 0; padding: 0; list-style: none; }
 .design-gallery-wide { grid-column: 1 / -1; }
 
+.design-project--portrait .design-project-main > .design-image {
+  width: min(100%, 380px);
+  justify-self: center;
+}
+
+.project-heading .design-project-version {
+  margin: 12px 0 0;
+  color: #b4c8ac;
+  font: 11px/1.5 var(--mono);
+  letter-spacing: .06em;
+}
+
+.design-project-features h3 { margin: 0 0 9px; font-size: 13px; font-weight: 600; }
+.design-project-features dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.design-project-features dl > div {
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.design-project-features dt { margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+.design-project-features dd { margin: 0; color: #c0bfb7; font-size: 12px; line-height: 1.65; }
+
+@media (min-width: 851px) {
+  .design-project--portrait .design-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 400px) {
+  .design-project-features dl { grid-template-columns: minmax(0, 1fr); }
+}
+
 .design-reserved { margin-top: clamp(44px, 8vw, 96px); }
 .design-reserved h2 { margin: 0 0 14px; font-size: 15px; font-weight: 500; }
 .design-reserved ol {
