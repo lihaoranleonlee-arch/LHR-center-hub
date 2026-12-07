@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowUpRight, Mail, Phone, MapPin, Sparkles, Workflow, ScanSearch, Globe2 } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Mail, Phone, MapPin, Sparkles, Workflow, ScanSearch, Globe2 } from 'lucide-react';
 import './style.css';
 import MicroSlats from './MicroSlats.jsx';
 import SpecularSurface from './SpecularSurface.jsx';
@@ -15,6 +15,7 @@ const githubProjects = [
     repository: 'lihaoranleonlee-arch/desktop-gardening-downloads',
     version: 'V1.5',
     updatedOn: '2026-12-04',
+    detailsPath: 'design/#desktop-gardening',
     releaseUrl: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/tag/v1.5',
     downloadUrl: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/download/v1.5/Desktop-Gardening-V1.5-Setup.exe',
     description: '桌面种植应用 · Windows 与 macOS 预览版',
@@ -281,6 +282,11 @@ function App() {
                   <small>{project.repository}</small>
                 </div>
                 <div className="github-project-actions">
+                  {project.detailsPath && (
+                    <a href={publicAsset(project.detailsPath)} aria-label={`${project.name} 项目详情`}>
+                      项目详情 <ArrowRight size={14} aria-hidden="true" />
+                    </a>
+                  )}
                   <a href={project.releaseUrl} target="_blank" rel="noopener noreferrer">
                     查看发布 <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
