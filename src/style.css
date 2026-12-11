@@ -278,7 +278,7 @@
 .site-nav{display:grid;grid-template-columns:minmax(215px,1fr) auto minmax(120px,1fr);column-gap:24px;padding-left:clamp(22px,4vw,64px);padding-right:clamp(22px,4vw,64px)}
 .site-nav .logo{justify-self:start}
 .site-nav .nav-gooey{justify-self:center}
-.site-nav .nav-contact,.site-nav.is-floating .nav-contact{justify-self:end;min-height:38px;padding:0 14px;border:1px solid #ffffff45;border-radius:10px;font:8px var(--mono);letter-spacing:.09em}
+.site-nav .nav-contact,.site-nav.is-floating .nav-contact{justify-self:end;min-height:38px;padding:0 14px;border:1px solid #ffffff45;border-radius:999px;font:8px var(--mono);letter-spacing:.09em}
 .site-nav .nav-contact svg{color:#aeb4b8}
 .hero{height:100svh;min-height:700px;max-height:none}
 .hero-heading{top:30%;left:4%;right:4%;display:grid;justify-items:center;text-align:center}
