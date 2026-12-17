@@ -11,14 +11,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 const githubProjects = [
   {
-    name: 'Desktop Gardening',
-    repository: 'lihaoranleonlee-arch/desktop-gardening-downloads',
-    version: 'V1.5',
-    updatedOn: '2026-12-04',
+    name: 'D-Gardening',
+    repository: 'lihaoranleonlee-arch/D-Gardening',
+    version: 'V2.0 Public Beta',
+    legacy: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads',
     detailsPath: 'design/#desktop-gardening',
-    releaseUrl: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/tag/v1.5',
-    downloadUrl: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/download/v1.5/Desktop-Gardening-V1.5-Setup.exe',
-    description: '桌面种植应用 · Windows 与 macOS 预览版',
+    legacyRelease: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/tag/v1.5',
+    downloadUrl: 'https://github.com/lihaoranleonlee-arch/D-Gardening/releases/download/v2.0.0-beta.1/D-Gardening-v2.0.0-beta.1-Windows.zip',
+    legacyDownload: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/download/v1.5/Desktop-Gardening-V1.5-Setup.exe',
+    description: '桌面热植花园 · Windows 10 x64 便携版',
   },
 ];
 
@@ -279,7 +280,7 @@ function App() {
                     )}
                   </div>
                   <p>{project.description}</p>
-                  <small>{project.repository}</small>
+                  <small><a href={`https://github.com/${project.repository}`} target="_blank" rel="noopener noreferrer">{project.repository} ↗</a></small>
                 </div>
                 <div className="github-project-actions">
                   {project.detailsPath && (
@@ -287,13 +288,14 @@ function App() {
                       项目详情 <ArrowRight size={14} aria-hidden="true" />
                     </a>
                   )}
-                  <a href={project.releaseUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={`https://github.com/${project.repository}/releases/tag/v2.0.0-beta.1`} target="_blank" rel="noopener noreferrer">
                     查看发布 <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
-                  <a className="github-project-release" href={project.downloadUrl} target="_blank" rel="noopener noreferrer" aria-label="下载最新版 Windows 安装包">
-                    下载最新版 <ArrowUpRight size={14} aria-hidden="true" />
+                  <a className="github-project-release" href={project.downloadUrl} target="_blank" rel="noopener noreferrer" aria-label="下载 D-Gardening Windows 便携版 ZIP">
+                    下载 Windows ZIP <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 </div>
+                <div className="garden-history">历史版本 · Desktop Gardening V1.5 <a href={project.legacy}>GitHub ↗</a><a href={project.legacyRelease}>版本说明 ↗</a><a href={project.legacyDownload}>下载 Windows 安装包 ↗</a></div>
               </li>
             ))}
           </ul>

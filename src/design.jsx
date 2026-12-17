@@ -109,51 +109,57 @@ const designProjects = [
   {
     number: '07',
     slug: 'desktop-gardening',
-    title: 'Desktop Gardening｜桌面热植花园',
-    category: 'AI 产品设计',
-    version: 'V1.5 · 持续更新',
-    purpose: '一款面向 Windows 和 macOS 的像素风桌面植物养成应用。',
-    solution: '挑选喜欢的热带观叶植物，通过浇水和施肥养护，用花架、吊杆和地面摆位布置桌面花园。紧凑的悬浮窗口支持拖动和置顶，也可以收起养护面板，仅保留植物展示。',
-    update: '修复 Windows 安装程序的问题，新增在线时长显示与植物自动成长，并加入帝王、维塔领带、幽灵飞机、荧光、大王和乌头杂六个品种。',
-    imageDimensions: { width: 1080, height: 1440 },
-    imageWidths: [540, 1080],
-    cover: { file: '01.png', alt: '桌面热植花园首图，像素风热带植物摆放在木质花架上' },
-    chapters: [
-      {
-        title: '应用界面与养护功能',
-        features: [
-          { title: '植物养成', description: '植物最高可成长至 Lv.100，并随等级更换生长图。叶片会轻微摆动，浇水后会出现水珠和花盆变色效果。' },
-          { title: '在线成长', description: 'V1.5 新增实时时钟和本次养护时长。应用运行且电脑处于唤醒状态时，每在线 2 分钟，健康且未满级的植物各获得 1.5 点成长值。' },
-          { title: '品种收集', description: '花烛、蔓绿绒和秋海棠三组共 15 个品种。升级和每日签到可获得植物币，用于兑换更多植物。新品种将陆续更新。' },
-          { title: '自定义摆放', description: '支持一至三层花架、两种木材外观，以及地面和吊盆展示。可调整每盆植物的位置，最多同时展示 20 盆。' },
-        ],
-        images: [
-          { file: '02.png', label: '02 / 应用界面', alt: '悬浮花园和可折叠的植物养护面板' },
-          { file: '03.png', label: '03 / 在线成长', alt: '在线养护计时和植物成长值规则' },
-          { file: '04.png', label: '04 / 植物养成', alt: '不同等级的生长图与浇水施肥规则' },
-          { file: '05.png', label: '05 / 新版植物图鉴', alt: 'V1.5 新增的六种热带观叶植物' },
-          { file: '06.png', label: '06 / 花架与摆放', alt: '多层花架、木材外观和植物摆放示例' },
-        ],
-      },
-      {
-        title: '安装指南',
-        layout: 'installation',
-        images: [
-          {
-            file: '07-windows-install.png',
-            dimensions: { width: 1440, height: 896 },
-            widths: [720, 1440],
-            alt: 'Windows 安装指南：从 GitHub 发布页下载 V1.5 安装包，关闭正在运行的旧版后双击安装，再通过桌面花盆图标启动。也可解压免安装 ZIP 后运行 DesktopGardening.exe。',
-          },
-          {
-            file: '08-macos-install.png',
-            dimensions: { width: 1440, height: 896 },
-            widths: [720, 1440],
-            alt: 'macOS 安装指南：适用于 macOS 13 或更新版本，支持 Apple 芯片和 Intel。从 GitHub 发布页下载 V1.5 ZIP 并解压，将应用拖入「应用程序」，随后双击打开或用 Spotlight 搜索启动。',
-          },
-        ],
-      },
-    ],
+    title: 'D-Gardening | 桌面热植花园',
+    category: 'AI产品设计 · 独立产品实践',
+    version: 'V2.0 Public Beta · 持续迭代',
+    purpose: '让喜欢热带植物的人在工作间隙也能养一座花园。打开时看得见变化，忙起来暂时离开，也能保留此前的养成进度。',
+    solution: '从空花园和 50 枚植物币开始，让用户自己选第一盆植物。点击植株就能浇水、查看下一阶段。长期未照料时植物进入休眠，回来后可免费唤醒。',
+    role: '我负责产品定义、植物像素素材制作、交互与美术方向，借助 AI 实现原型和测试脚本，逐版验收实机效果并管理 GitHub 发行。',
+    cover: gardenImage('01-sun', 'D-Gardening V2.0 晴天窗景与阶梯花架'),
+    legacy: {
+      purpose: '一款面向 Windows 和 macOS 的像素风桌面植物养成应用。',
+      solution: '挑选喜欢的热带观叶植物，通过浇水和施肥养护，用花架、吊杆和地面摆位布置桌面花园。紧凑的悬浮窗口支持拖动和置顶，也可以收起养护面板，仅保留植物展示。',
+      update: '修复 Windows 安装程序的问题，新增在线时长显示与植物自动成长，并加入帝王、维塔领带、幽灵飞机、荧光、大王和乌头杂六个品种。',
+      imageDimensions: { width: 1080, height: 1440 },
+      imageWidths: [540, 1080],
+      cover: { file: '01.png', alt: '桌面热植花园首图，像素风热带植物摆放在木质花架上' },
+      chapters: [
+        {
+          title: '应用界面与养护功能',
+          features: [
+            { title: '植物养成', description: '植物最高可成长至 Lv.100，并随等级更换生长图。叶片会轻微摆动，浇水后会出现水珠和花盆变色效果。' },
+            { title: '在线成长', description: 'V1.5 新增实时时钟和本次养护时长。应用运行且电脑处于唤醒状态时，每在线 2 分钟，健康且未满级的植物各获得 1.5 点成长值。' },
+            { title: '品种收集', description: '花烛、蔓绿绒和秋海棠三组共 15 个品种。升级和每日签到可获得植物币，用于兑换更多植物。新品种将陆续更新。' },
+            { title: '自定义摆放', description: '支持一至三层花架、两种木材外观，以及地面和吊盆展示。可调整每盆植物的位置，最多同时展示 20 盆。' },
+          ],
+          images: [
+            { file: '02.png', label: '02 / 应用界面', alt: '悬浮花园和可折叠的植物养护面板' },
+            { file: '03.png', label: '03 / 在线成长', alt: '在线养护计时和植物成长值规则' },
+            { file: '04.png', label: '04 / 植物养成', alt: '不同等级的生长图与浇水施肥规则' },
+            { file: '05.png', label: '05 / 新版植物图鉴', alt: 'V1.5 新增的六种热带观叶植物' },
+            { file: '06.png', label: '06 / 花架与摆放', alt: '多层花架、木材外观和植物摆放示例' },
+          ],
+        },
+        {
+          title: '安装指南',
+          layout: 'installation',
+          images: [
+            {
+              file: '07-windows-install.png',
+              dimensions: { width: 1440, height: 896 },
+              widths: [720, 1440],
+              alt: 'Windows 安装指南：从 GitHub 发布页下载 V1.5 安装包，关闭正在运行的旧版后双击安装，再通过桌面花盆图标启动。也可解压免安装 ZIP 后运行 DesktopGardening.exe。',
+            },
+            {
+              file: '08-macos-install.png',
+              dimensions: { width: 1440, height: 896 },
+              widths: [720, 1440],
+              alt: 'macOS 安装指南：适用于 macOS 13 或更新版本，支持 Apple 芯片和 Intel。从 GitHub 发布页下载 V1.5 ZIP 并解压，将应用拖入「应用程序」，随后双击打开或用 Spotlight 搜索启动。',
+            },
+          ],
+        },
+      ],
+    },
   },
 ];
 
@@ -211,6 +217,7 @@ function DesignProject({ project, eager }) {
           <dl className="design-project-notes">
             <div><dt>设计目标</dt><dd>{project.purpose}</dd></div>
             <div><dt>设计方案</dt><dd>{project.solution}</dd></div>
+            {project.role && <div><dt>个人职责</dt><dd>{project.role}</dd></div>}
           </dl>
           {project.english && <p className="design-english" lang="en">{project.english}</p>}
           {project.update && (
@@ -220,11 +227,19 @@ function DesignProject({ project, eager }) {
           )}
         </div>
       </div>
+      {project.legacy && <GardenCase project={project} />}
       {project.gallery && (
         <div className="design-gallery" aria-label={`${project.title}设计展板`}>
           {project.gallery.map(image => <DesignImage key={image.file} project={project} image={image} />)}
         </div>
       )}
+      {project.chapters && <Chapters project={project} />}
+    </article>
+  );
+}
+
+function Chapters({ project }) {
+  return <>
       {project.chapters?.map(chapter => (
         <section className={chapter.layout === 'installation' ? 'design-chapter design-chapter--installation' : 'design-chapter'} key={chapter.title}>
           <h3>{chapter.title}</h3>
@@ -244,8 +259,67 @@ function DesignProject({ project, eager }) {
           </ul>
         </section>
       ))}
-    </article>
-  );
+    </>;
+}
+
+function gardenImage(name, alt) {
+  return { file: 'v2-' + name + '.png', alt, widths: [720, 1440], dimensions: { width: 1440, height: 900 } };
+}
+
+function GardenCase({ project }) {
+  const history = { ...project.legacy, slug: project.slug };
+  const repo = 'https://github.com/lihaoranleonlee-arch/D-Gardening';
+  const flow = [
+    ['产品定义', '把第一次体验拆成选一盆、浇一次水、看见成长三个动作。把养护入口放在植物本身。'],
+    ['AI 协同开发', '我提供分阶段像素图和摆放约束，让 AI 编写交互原型。用花盆底部和吊钩作为锚点，逐张核对换图位置。'],
+    ['用户体验迭代', '布置时下层空间有限。与其缩小成熟植株，我选择标出可用位置，让长高的植物移到合适的承载面。'],
+    ['质量验收', '用隔离存档模拟双开、写入异常和覆盖升级。对照重启前后的等级、余额和成长值，检查进度是否保留。'],
+    ['产品发布', '将开发工程与发行仓库分开。发布 Windows 便携包和双语指南，匿名回下载并核对 SHA-256。'],
+    ['用户运营 · 后续计划', '通过 GitHub Issues 收集首次启动、养护和布置中的问题。按数据风险和复现条件排序，优先处理影响存档与启动的问题。'],
+  ];
+  return <div className="garden-case">
+    <div className="github-project-actions">
+      <a href={repo}>GitHub 项目 ↗</a>
+      <a className="github-project-release" href={repo + '/releases/download/v2.0.0-beta.1/D-Gardening-v2.0.0-beta.1-Windows.zip'}>下载 Windows ZIP ↗</a>
+    </div>
+    <p>V2.0 Public Beta 主要支持 Windows 10 x64。Windows 11 尚未专项验证，V2.0 暂无 macOS 发行包。便携版未签名，请完整解压后运行。</p>
+    <section className="design-chapter">
+      <h3>V2.0 更新 / 从桌面一角到窗边花园</h3>
+      <div className="garden-compare">
+        <figure><DesignImage project={history} image={history.chapters[0].images[0]} /><figcaption>V1.5 · 悬浮窗口与养护面板</figcaption></figure>
+        <figure><DesignImage project={project} image={gardenImage('06-journal', 'V2.0 植物与右侧养护手账')} /><figcaption>V2.0 · 在同一座花园里观察、布置和养护</figcaption></figure>
+      </div>
+      <p>V1.5 把植物留在桌面一角。到了 V2.0，我希望打开手账时仍能看清正在照料的那一盆。花园沿用同一套空间坐标，手账独立浮在右侧。植物换位、长高时，花盆和投影也跟着移动。</p>
+    </section>
+    <section className="design-chapter">
+      <h3>V2.0 核心体验</h3>
+      <div className="garden-grid">
+        {[
+          ['08-gallery', '养成与收藏', '浇水或施肥前能看到本次收益。图鉴收录三组 15 个品种、91 张阶段图，成熟预览与实际拥有等级分开展示。'],
+          ['09-placement', '按空间布置', '选中植物后点加号或拖动换位。花架、地面和吊钩各有承载条件，叶片可以自然交叠。'],
+          ['02-night', '天气与灯光', '窗外可切换晴、阴、雨、雪。黄昏与入夜后，室内灯光改变附近叶片的受光和投影。'],
+          ['11-quiet', '安静观赏', '收起操作界面，让花园留在屏幕上。按 Esc 就能回到养护操作，无需切换窗口。'],
+        ].map(([file,title,copy]) => <figure key={file}><DesignImage project={project} image={gardenImage(file,title)} /><figcaption><strong>{title}</strong>{copy}</figcaption></figure>)}
+      </div>
+    </section>
+    <section className="design-chapter">
+      <h3>AI 辅助产品开发流程</h3>
+      <ol className="garden-flow">{flow.map(([title,copy],i)=><li key={title}><span>0{i+1}</span><strong>{title}</strong>{copy}</li>)}</ol>
+    </section>
+    <section className="design-chapter garden-brand">
+      <img src={publicAsset('design/desktop-gardening/dlab.svg')} alt="DLAB" width="54" height="54" />
+      <div><h3>DESKTOP LAB / 桌面造物所</h3>
+      <p>DL-G01 是系列首款产品。我把生长阶段图、花盆锚点、环境投影和界面规范整理成可复用的设计规则。后续计划用这套规则探索桌面多肉与开花植物，两个方向尚在规划中。</p></div>
+    </section>
+    <details className="design-project--portrait garden-archive">
+      <summary>历史版本 / Desktop Gardening V1.5 · 查看原版设计与安装记录</summary>
+      <div className="project-card design-project-main">
+        <div className="design-portrait-cover"><DesignImage project={history} image={history.cover} /></div>
+        <dl className="design-project-notes">{[['设计目标',history.purpose],['设计方案',history.solution],['V1.5 更新',history.update]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+      <Chapters project={history} />
+    </details>
+  </div>;
 }
 
 function DesignPage() {

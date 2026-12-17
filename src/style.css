@@ -499,3 +499,6 @@
   .hero-footer .hero-scroll{font-size:8px;gap:8px;min-height:24px}
 }
 .project-impact .impact-kicker span{color:#aeadA6;font:10px 'Noto Sans SC',sans-serif;letter-spacing:0}
+
+.garden-history{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;border-top:1px solid var(--line);padding-top:12px;color:#aeb4b8;font-size:12px;line-height:1.7}.garden-history a:hover,.github-project-copy small a:hover{text-decoration:underline;color:#efeee9}
+@media(max-width:540px){.github-projects .garden-history{row-gap:12px}}
