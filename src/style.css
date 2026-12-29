@@ -428,7 +428,8 @@
 .github-project-copy p{margin:3px 0;color:#d2d0c9;font-size:12px;line-height:1.5}
 .github-project-copy small{color:#aeb4b8;font:10px/1.5 var(--mono);overflow-wrap:anywhere}
 .github-project-actions{display:flex;flex-wrap:wrap;gap:8px}
-.github-project-actions a{
+.github-project-actions a,
+.github-project-actions button:disabled{
   display:inline-flex;
   align-items:center;
   gap:8px;
@@ -441,14 +442,20 @@
   border-radius:8px;
   transition:background-color .2s ease,color .2s ease;
 }
+.github-project-actions button:disabled{background:transparent;color:#999d9b;font-family:inherit;cursor:not-allowed}
 .github-project-actions a:hover{background:#3c403e}
 .github-project-actions .github-project-release{background:#aeb4b8;color:#17191a}
 .github-project-actions .github-project-release:hover{background:#d9dcdd;color:#17191a}
 .github-project-actions a:focus-visible{outline:2px solid #d9dcdd;outline-offset:3px}
-@media(max-width:700px){
+@media(max-width:960px){
   .github-projects{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:28px;padding-bottom:20px}
   .github-projects h3{margin:0}
+}
+@media(max-width:730px){
   .github-project{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){
+  .github-project .github-project-actions > :is(a,button){padding-inline:6px}
 }
 
 @media(max-width:850px){

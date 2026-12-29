@@ -11,15 +11,32 @@ gsap.registerPlugin(ScrollTrigger);
 
 const githubProjects = [
   {
+    id: 'd-gardening',
     name: 'D-Gardening',
     repository: 'lihaoranleonlee-arch/D-Gardening',
     version: 'V2.0 Public Beta',
     legacy: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads',
     detailsPath: 'design/#desktop-gardening',
+    releaseTag: 'v2.0.0-beta.1',
     legacyRelease: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/tag/v1.5',
-    downloadUrl: 'https://github.com/lihaoranleonlee-arch/D-Gardening/releases/download/v2.0.0-beta.1/D-Gardening-v2.0.0-beta.1-Windows.zip',
+    action: {
+      label: '下载 Windows ZIP',
+      ariaLabel: '下载 D-Gardening Windows 便携版 ZIP',
+      href: 'https://github.com/lihaoranleonlee-arch/D-Gardening/releases/download/v2.0.0-beta.1/D-Gardening-v2.0.0-beta.1-Windows.zip',
+    },
     legacyDownload: 'https://github.com/lihaoranleonlee-arch/desktop-gardening-downloads/releases/download/v1.5/Desktop-Gardening-V1.5-Setup.exe',
     description: '桌面热植花园 · Windows 10 x64 便携版',
+  },
+  {
+    id: 'd-cursor',
+    name: 'D-Cursor · Green Crystal',
+    version: 'V1.0.0',
+    description: '植物光标系列-绿水晶 · Windows 10',
+    action: {
+      label: '前往小红书店铺',
+      ariaLabel: '前往小红书店铺查看 D-Cursor 绿水晶',
+      href: 'https://xhslink.com/o/6ofnaSb3NFc',
+    },
   },
 ];
 
@@ -200,6 +217,11 @@ function App() {
     });
     return () => media.revert();
   }, []);
+  // Resolve shared project links after the scroll animations have registered.
+  useLayoutEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target?.closest('.github-projects')) target.scrollIntoView({ behavior: 'instant' });
+  }, []);
   return <>
     <a className="skip-link" href="#about">跳到正文</a>
     <SiteHeader activeIndex={activeNav} onChange={setActiveNav} floating={isFloating} />
@@ -270,7 +292,7 @@ function App() {
           <h3 id="github-projects-title">GitHub / 项目</h3>
           <ul className="github-projects-list" role="list">
             {githubProjects.map(project => (
-              <li className="github-project" key={project.repository}>
+              <li className="github-project" key={project.id} id={project.id}>
                 <div className="github-project-copy">
                   <div className="github-project-heading">
                     <h4>{project.name}</h4>
@@ -280,22 +302,30 @@ function App() {
                     )}
                   </div>
                   <p>{project.description}</p>
-                  <small><a href={`https://github.com/${project.repository}`} target="_blank" rel="noopener noreferrer">{project.repository} ↗</a></small>
+                  {project.repository && (
+                    <small><a href={`https://github.com/${project.repository}`} target="_blank" rel="noopener noreferrer">{project.repository} ↗</a></small>
+                  )}
                 </div>
                 <div className="github-project-actions">
-                  {project.detailsPath && (
+                  {project.detailsPath ? (
                     <a href={publicAsset(project.detailsPath)} aria-label={`${project.name} 项目详情`}>
                       项目详情 <ArrowRight size={14} aria-hidden="true" />
                     </a>
+                  ) : (
+                    <button type="button" disabled>项目详情 · 待上线</button>
                   )}
-                  <a href={`https://github.com/${project.repository}/releases/tag/v2.0.0-beta.1`} target="_blank" rel="noopener noreferrer">
-                    查看发布 <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                  <a className="github-project-release" href={project.downloadUrl} target="_blank" rel="noopener noreferrer" aria-label="下载 D-Gardening Windows 便携版 ZIP">
-                    下载 Windows ZIP <ArrowUpRight size={14} aria-hidden="true" />
+                  {project.repository && project.releaseTag && (
+                    <a href={`https://github.com/${project.repository}/releases/tag/${project.releaseTag}`} target="_blank" rel="noopener noreferrer">
+                      查看发布 <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  )}
+                  <a className="github-project-release" href={project.action.href} target="_blank" rel="noopener noreferrer" aria-label={project.action.ariaLabel}>
+                    {project.action.label} <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 </div>
-                <div className="garden-history">历史版本 · Desktop Gardening V1.5 <a href={project.legacy}>GitHub ↗</a><a href={project.legacyRelease}>版本说明 ↗</a><a href={project.legacyDownload}>下载 Windows 安装包 ↗</a></div>
+                {project.legacy && (
+                  <div className="garden-history">历史版本 · Desktop Gardening V1.5 <a href={project.legacy}>GitHub ↗</a><a href={project.legacyRelease}>版本说明 ↗</a><a href={project.legacyDownload}>下载 Windows 安装包 ↗</a></div>
+                )}
               </li>
             ))}
           </ul>
