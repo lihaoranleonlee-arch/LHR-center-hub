@@ -445,6 +445,7 @@
 .github-project-actions button:disabled{background:transparent;color:#999d9b;font-family:inherit;cursor:not-allowed}
 .github-project-actions a:hover{background:#3c403e}
 .github-project-actions .github-project-release{background:#aeb4b8;color:#17191a}
+.github-projects .github-project-release{width:142px;justify-content:space-between}
 .github-project-actions .github-project-release:hover{background:#d9dcdd;color:#17191a}
 .github-project-actions a:focus-visible{outline:2px solid #d9dcdd;outline-offset:3px}
 @media(max-width:960px){
@@ -455,6 +456,8 @@
   .github-project{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:360px){
+  .github-project{padding-inline:12px}
+  .github-projects .github-project-release{width:134px}
   .github-project .github-project-actions > :is(a,button){padding-inline:6px}
 }
 
