@@ -285,14 +285,15 @@
 .design-project-index a:hover { background: var(--surface); border-color: #717773; }
 .design-project-index a:focus-visible { outline: 2px solid #d9dcdd; outline-offset: 2px; }
 
-@media (max-width: 740px) {
+@media (max-width: 800px) {
   .design-project-index {
-    width: min(100%, 350px);
+    width: min(100%, 392px);
     margin-inline: auto;
   }
   .design-project-index ul {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 4px;
   }
   .design-index-number { width: 100%; }
@@ -314,7 +315,7 @@
   .design-project-index a:is(:hover, :focus-visible) .design-index-preview { visibility: visible; }
 }
 
-@media (min-width: 741px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
   .design-index-preview { transition: grid-template-columns 220ms ease, opacity 160ms ease; }
 }
 
@@ -393,3 +394,88 @@
 
 #desktop-gardening-title{text-wrap:balance;font-size:clamp(23px,2.48vw,40px)}
 @media(max-width:850px){.garden-archive .design-chapter:not(.design-chapter--installation) .design-gallery{margin-inline:0}}
+
+.cursor-case {
+  --leaf: #b4c8ac;
+  --section-gap: clamp(24px, 3vw, 40px);
+  font-size: 13px;
+  line-height: 1.75;
+  color: #c0bfb7;
+}
+.cursor-case :is(h2,h3,h4) { color: #efeee9; font-weight: 500; }
+.cursor-case :is(h3,h4) { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
+.cursor-case h3 span {
+  margin-left: 8px;
+  font: 10px/1.5 var(--mono);
+  color: #aeb4b8;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.cursor-case p { margin: 0; }
+.cursor-case section p + p { margin-top: 8px; }
+.cursor-intro {
+  grid-template-columns: minmax(270px, min(35%, 380px)) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 18px clamp(22px, 5vw, 76px);
+}
+.cursor-intro header { align-self: end; }
+.cursor-intro h2 { line-height: 1.25; text-wrap: balance; }
+.cursor-intro .cursor-motto { margin-top: 14px; font-size: 17px; color: #dfdfd8; }
+.cursor-intro video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/4;
+  grid-column: 1;
+  grid-row: 1 / 3;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.cursor-overview { align-self: start; display: grid; gap: 16px; }
+.cursor-overview section { padding-top: 12px; border-top: 1px solid var(--line); }
+.cursor-case :is(.cursor-solution,.cursor-process,.cursor-launch) {
+  margin-top: var(--section-gap);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.cursor-solution .design-gallery {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin-top: 14px;
+}
+.cursor-rules,.cursor-process {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px 5%;
+}
+.cursor-rules { list-style: none; margin: 24px 0 0; padding: 0; }
+.cursor-rules h4 span { color: var(--leaf); margin-right: 10px; font: 12px var(--mono); }
+.cursor-process ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 228px),1fr));
+  gap: 4px 16px;
+  margin: 12px 0 0;
+  padding-left: 1.2em;
+  font-size: 12px;
+}
+.cursor-process li::marker { color: var(--leaf); }
+.cursor-launch { display: flex; gap: 18px 5%; align-items: center; justify-content: space-between; }
+.cursor-launch .github-project-actions { flex: none; }
+
+@media (max-width: 740px) {
+  .cursor-intro,.cursor-rules,.cursor-process { grid-template-columns: minmax(0,1fr); }
+  .cursor-intro video { grid-row: auto; justify-self: center; max-width: 320px; }
+  .cursor-intro .design-project-version { font-size: 10px; letter-spacing: .02em; }
+  .cursor-intro .cursor-motto { font-size: 15px; }
+  .cursor-launch { flex-direction: column; align-items: start; }
+}
+@media (max-width: 640px) {
+  .cursor-solution .design-gallery {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(83%, 310px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-block: 6px;
+  }
+  .cursor-solution .design-image { scroll-snap-align: start; }
+}

@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import './style.css';
 import './design.css';
 import SiteHeader, { DESIGN_NAV_INDEX, publicAsset } from './SiteHeader.jsx';
+import { dCursor } from './dCursor.js';
 
 const designProjects = [
   {
@@ -161,6 +162,20 @@ const designProjects = [
       ],
     },
   },
+  {
+    number: '08',
+    slug: dCursor.id,
+    title: 'D-Cursor｜植物动态光标',
+    category: '桌面交互设计 · AI 辅助开发 · 独立产品实践',
+    Case: CursorCase,
+    imageDimensions: { width: 1080, height: 1440 },
+    imageWidths: [],
+    gallery: [
+      { file: 'atlas.png', alt: '绿水晶的 16 种光标形态，涵盖指向、选择、等待、调整窗口、旋转和缩放' },
+      { file: 'fold.png', alt: '向下拖动时，叶片翻卷露出浅色叶背，叶尖始终对准点击位置' },
+      { file: 'waiting.png', alt: '后台运行时叶子缓缓飘落，系统忙碌时叶片绕圈旋转' },
+    ],
+  },
 ];
 
 const reservedSlots = Array.from({ length: 6 }, (_, index) => String(index + 1).padStart(2, '0'))
@@ -189,7 +204,7 @@ function DesignImage({ project, image, cover = false, eager = false }) {
     <a className="design-image" href={url} target="_blank" rel="noopener"
       aria-label={`在新标签页查看：${image.alt}`}>
       <picture>
-        <source type="image/webp" srcSet={webpSources} sizes={eager ? sizes : `auto, ${sizes}`} />
+        {webpSources && <source type="image/webp" srcSet={webpSources} sizes={eager ? sizes : `auto, ${sizes}`} />}
         <img src={url} alt={image.alt} width={width} height={height}
           loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />
       </picture>
@@ -200,6 +215,7 @@ function DesignImage({ project, image, cover = false, eager = false }) {
 }
 
 function DesignProject({ project, eager }) {
+  if (project.Case) return <project.Case project={project} />;
   const cover = <DesignImage project={project} image={project.cover} cover eager={eager} />;
   const titleId = `${project.slug}-title`;
   return (
@@ -320,6 +336,88 @@ function GardenCase({ project }) {
       <Chapters project={history} />
     </details>
   </div>;
+}
+
+function CursorCase({ project }) {
+  const assets = publicAsset(`design/${project.slug}/`);
+  const solutions = [
+    ['自然形态重构', '我把叶尖设为点击点，让叶身和叶缘随动作变化。即使叶片翻卷，用户依然可以用叶尖瞄准目标。调整窗口大小时，成对的叶尖分别朝向可拖动的方向，保留了双向箭头的方向提示。'],
+    ['实时动态反馈', '移动时，叶身跟随鼠标动作弯曲，停止时逐渐回弹。拖动时，叶缘向内翻卷，露出颜色较浅的叶背。我调整了形变幅度和回弹节奏，让用户在看清动作变化的同时，也能持续辨认叶尖的位置。'],
+    ['个性化交互配置', '用户可以在独立的设置工作台中预览移动、点击和滚轮反馈，调整光标尺寸与动画强度，保存个人预设。确认效果后再应用到系统，也可以随时恢复原有指针。'],
+    ['系列化产品设计', '我将点击位置、状态切换和动效规则与具体植物的视觉特征分开设计。后续开发新品种时，可以沿用已有的交互逻辑和设置工作台，针对不同叶形、叶脉和叶背重新调整图案与形变效果。'],
+  ];
+  return (
+    <article id={project.slug} className="design-project cursor-case" tabIndex={-1} aria-labelledby="cursor-title">
+      <div className="project-card design-project-main cursor-intro">
+        <header className="project-heading design-project-copy">
+          <p className="design-project-label">{project.number} / {project.category}</p>
+          <h2 id="cursor-title">{project.title}</h2>
+          <p className="design-project-version">Green Crystal · {dCursor.version} · Windows 10 / 11</p>
+          <p className="cursor-motto">让自然生长于每一次交互。</p>
+        </header>
+        <video controls playsInline preload="none" width="1080" height="1440"
+          poster={assets + 'preview.webp'} src={assets + 'demo.mp4'}
+          aria-label="绿水晶操作演示，展示拖动、缩放、选择文字、链接高亮和等待动画，时长 18 秒">
+          <a href={assets + 'demo.mp4'}>查看 D-Cursor 操作演示</a>
+        </video>
+        <div className="cursor-overview">
+          <section>
+            <h3>项目介绍 <span lang="en">Overview</span></h3>
+            <p>D-Cursor 是桌面造物所（DESKTOP LAB）推出的植物主题动态光标系列。首款产品「绿水晶」以绿水晶花烛（<i lang="la">Anthurium crystallinum</i>）为原型，用像素图形和实时动效重新设计了 16 种光标形态。</p>
+            <p>移动鼠标时，叶片随动作轻轻弯曲，停下后自然回弹。悬停在链接上时，银白色叶脉亮起。系统忙碌时，几片小叶子围成一圈旋转。</p>
+          </section>
+          <section>
+            <h3>设计目标 <span lang="en">Product Objective</span></h3>
+            <p>调研桌面个性化产品时，我发现不少光标保留了系统箭头的轮廓，再在旁边加上卡通形象。我想尝试让叶片本身承担指针的功能。</p>
+            <p>叶片弯曲时，用户如何准确判断点击位置？换掉熟悉的箭头和圆环后，用户如何一眼识别当前的操作状态？</p>
+          </section>
+        </div>
+      </div>
+      <section className="design-chapter cursor-solution">
+        <h3>产品方案 <span lang="en">Product Solution</span></h3>
+        <div className="design-gallery">
+          {project.gallery.map(image => <DesignImage key={image.file} project={project} image={image} />)}
+        </div>
+        <ol className="cursor-rules">
+          {solutions.map(([title, text], i) => (
+            <li key={title}>
+              <h4><span aria-hidden="true">0{i + 1}</span>{title}</h4>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <div className="cursor-process">
+        <section>
+          <h3>个人职责 <span lang="en">My Role</span></h3>
+          <p>作为独立产品负责人，我主导了从产品构思到正式发布的完整流程。</p>
+          <ul>
+            <li>用户需求分析与竞品调研</li>
+            <li>产品功能定义与交互逻辑设计</li>
+            <li>像素视觉设计与动态效果优化</li>
+            <li>AI 辅助开发与版本迭代管理</li>
+            <li>Windows 系统兼容性测试与产品验收</li>
+            <li>品牌建设、产品发行与商业化探索</li>
+          </ul>
+        </section>
+        <section>
+          <h3>AI 辅助开发 <span lang="en">AI-Assisted Development</span></h3>
+          <p>我将交互设计拆解为可逐项验证的开发任务，使用 Codex 辅助编程，再根据实际操作效果调整需求和验收标准。</p>
+          <p>以叶片翻卷为例，我分别检查了叶尖与点击位置是否一致、翻卷时能否看到叶背，以及松开鼠标后叶片能否平顺回弹。进入系统集成阶段后，验证重点转向指针恢复、登录启动以及 Windows 10 与 Windows 11 的兼容性。</p>
+        </section>
+      </div>
+      <section className="cursor-launch">
+        <div>
+          <h3>产品发行 <span lang="en">Product Launch</span></h3>
+          <p>2026 年 12 月，D-Cursor 首款产品「绿水晶」正式发布，提供 Windows 10 和 Windows 11 对应版本。产品最初通过 GitHub 发行，现通过小红书推广和销售。</p>
+        </div>
+        <div className="github-project-actions">
+          <a className="github-project-release" href={dCursor.action.href} target="_blank" rel="noopener noreferrer"
+            aria-label={dCursor.action.ariaLabel}>{dCursor.action.label} <ArrowUpRight size={14} aria-hidden="true" /></a>
+        </div>
+      </section>
+    </article>
+  );
 }
 
 function DesignPage() {
