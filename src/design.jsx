@@ -1,7 +1,8 @@
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowUpRight } from 'lucide-react';
-import './style.css';
+import { ArrowUpRight, ArrowUp, ArrowDown, ChevronDown, Pause, Play } from 'lucide-react';
+import './home.css';
+import { mountArchive } from './archiveMotion.js';
 import './design.css';
 import SiteHeader, { DESIGN_NAV_INDEX, publicAsset } from './SiteHeader.jsx';
 import { dCursor } from './dCursor.js';
@@ -178,14 +179,11 @@ const designProjects = [
   },
 ];
 
-const reservedSlots = Array.from({ length: 6 }, (_, index) => String(index + 1).padStart(2, '0'))
-  .filter(number => !designProjects.some(project => project.number === number));
-
 const designImageWidths = [720, 1200, 1920];
 const designImageSizes = {
-  cover: '(max-width: 850px) calc(100vw - 44px), min(48vw, 810px)',
-  wide: '(max-width: 850px) calc(100vw - 44px), min(88vw, 1480px)',
-  gallery: '(max-width: 560px) calc(100vw - 44px), (max-width: 850px) calc(50vw - 29px), min(44vw - 7px, 733px)',
+  cover: '(max-width: 850px) calc(100vw - 44px), min(40vw, 740px)',
+  wide: '(max-width: 850px) calc(100vw - 44px), min(73vw, 1260px)',
+  gallery: '(max-width: 560px) calc(100vw - 44px), (max-width: 850px) calc(50vw - 29px), min(36vw, 620px)',
   portraitCover: '(max-width: 560px) min(100vw - 44px, 250px), (max-width: 850px) min(35vw, 230px), min(23vw, 280px)',
   portraitGallery: '(max-width: 850px) min(42vw - 18px, 180px), min(17.6vw - 8px, 230px)',
 };
@@ -201,13 +199,14 @@ function DesignImage({ project, image, cover = false, eager = false }) {
     ? designImageSizes[cover ? 'portraitCover' : 'portraitGallery']
     : designImageSizes[cover ? 'cover' : image.wide ? 'wide' : 'gallery'];
   return (
-    <a className="design-image" href={url} target="_blank" rel="noopener"
+    <a className={cover ? "design-image main-cover" : "design-image"} href={url} target="_blank" rel="noopener"
       aria-label={`在新标签页查看：${image.alt}`}>
       <picture>
         {webpSources && <source type="image/webp" srcSet={webpSources} sizes={eager ? sizes : `auto, ${sizes}`} />}
         <img src={url} alt={image.alt} width={width} height={height}
           loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />
       </picture>
+      {cover && <canvas className="rim" aria-hidden="true" />}
       {image.label && <span className="design-image-label" aria-hidden="true">{image.label}</span>}
       <span className="design-image-open" aria-hidden="true"><ArrowUpRight size={15} /></span>
     </a>
@@ -221,10 +220,10 @@ function DesignProject({ project, eager }) {
   return (
     <article id={project.slug} tabIndex={-1} aria-labelledby={titleId}
       className={project.imageDimensions ? 'design-project design-project--portrait' : 'design-project'}>
-      <div className="project-card design-project-main">
+      <div className="design-project-main">
         {project.imageDimensions ? <div className="design-portrait-cover">{cover}</div> : cover}
-        <div className="project-content design-project-copy">
-          <header className="project-heading">
+        <div className="design-project-copy">
+          <header className="design-copy-head">
             <p className="design-project-label">{project.number} / {project.category}</p>
             <h2 id={titleId}>{project.title}</h2>
             {project.recognition && <p className="design-project-recognition">{project.recognition}</p>}
@@ -329,7 +328,7 @@ function GardenCase({ project }) {
     </section>
     <details className="design-project--portrait garden-archive">
       <summary>历史版本 / Desktop Gardening V1.5 · 查看原版设计与安装记录</summary>
-      <div className="project-card design-project-main">
+      <div className="design-project-main">
         <div className="design-portrait-cover"><DesignImage project={history} image={history.cover} /></div>
         <dl className="design-project-notes">{[['设计目标',history.purpose],['设计方案',history.solution],['V1.5 更新',history.update]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </div>
@@ -348,8 +347,8 @@ function CursorCase({ project }) {
   ];
   return (
     <article id={project.slug} className="design-project cursor-case" tabIndex={-1} aria-labelledby="cursor-title">
-      <div className="project-card design-project-main cursor-intro">
-        <header className="project-heading design-project-copy">
+      <div className="design-project-main cursor-intro">
+        <header className="design-copy-head design-project-copy">
           <p className="design-project-label">{project.number} / {project.category}</p>
           <h2 id="cursor-title">{project.title}</h2>
           <p className="design-project-version">Green Crystal · {dCursor.version} · Windows 10 / 11</p>
@@ -420,53 +419,162 @@ function CursorCase({ project }) {
   );
 }
 
-function DesignPage() {
+// Keep the canonical titles and URLs in designProjects. Short labels fit the narrow rail.
+const indexTitles = {
+  'c-pipe': 'C-Pipe 水壶',
+  nubomed: '诺博医疗贴标机',
+  eyespro: '孩视宝护眼灯',
+  'rotaliana-oo': 'O&O 壁挂灯',
+  clipy: 'Clipy',
+  'go-post': 'GO POST',
+  'desktop-gardening': 'D-Gardening',
+  'd-cursor': 'D-Cursor',
+};
+
+function previewImage(project) {
+  const name = project.cover ? project.cover.file.replace(/\.[^.]+$/, '-720.webp') : 'preview.webp';
+  return publicAsset('design/' + project.slug + '/' + name);
+}
+
+function ProjectIndex({ active }) {
+  const [expanded, setExpanded] = useState(false);
+  const nav = useRef(null);
+  const trigger = useRef(null);
+  const current = designProjects[active];
+  const count = String(designProjects.length).padStart(2, '0');
+
   useLayoutEffect(() => {
-    const target = document.getElementById(window.location.hash.slice(1));
-    target?.scrollIntoView({ behavior: 'instant' });
-  }, []);
+    if (!expanded) return;
+    const outside = event => {
+      if (!nav.current.contains(event.target)) setExpanded(false);
+    };
+    const escape = event => {
+      if (event.key !== 'Escape') return;
+      setExpanded(false);
+      trigger.current.focus({ preventScroll: true });
+    };
+    const close = () => setExpanded(false);
+    const media = matchMedia('(max-width: 960px), (max-height: 540px)');
+    const fit = () => {
+      const bounds = nav.current.getBoundingClientRect();
+      nav.current.style.setProperty('--available', Math.max(88, innerHeight - bounds.bottom - 12) + 'px');
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('scroll', fit, { passive: true });
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    document.addEventListener('keydown', escape);
+    media.addEventListener('change', close);
+    const selected = nav.current.querySelector('[aria-current]');
+    const list = selected?.closest('ol');
+    if (list) list.scrollTop = Math.max(0, selected.offsetTop - (list.clientHeight - selected.offsetHeight) / 2);
+    selected?.focus({ preventScroll: true });
+    return () => {
+      window.removeEventListener('resize', fit);
+      window.removeEventListener('scroll', fit);
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+      document.removeEventListener('keydown', escape);
+      media.removeEventListener('change', close);
+    };
+  }, [expanded]);
+
+  function step(delta, Icon) {
+    const target = designProjects[active + delta];
+    const label = delta > 0 ? '下一个项目' : '上一个项目';
+    return target ? (
+      <a className="index-step" aria-label={label + '，' + target.title}
+        href={'#' + target.slug} onClick={() => setExpanded(false)}><Icon /></a>
+    ) : <button className="index-step" disabled aria-label={label}><Icon /></button>;
+  }
 
   return (
-    <>
+    <nav id="project-index" ref={nav} aria-label="设计作品目录"
+      className={'works-index' + (expanded ? ' is-open' : '')}
+      style={{ '--active': active, '--count': designProjects.length }}>
+      <div className="index-top">
+        <span>作品目录</span><span><b>{current.number}</b> / {count}</span>
+      </div>
+      <div className="compact-index">
+        <button type="button" ref={trigger} onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded} aria-controls="works-list">
+          <span>作品目录</span><ChevronDown />
+          <span className="compact-number">{current.number}</span>
+          <span className="compact-name">{indexTitles[current.slug]}</span>
+        </button>
+        {step(-1, ArrowUp)}{step(1, ArrowDown)}
+      </div>
+      <ol id="works-list" role="list">
+        {designProjects.map((project, index) => (
+          <li key={project.slug}>
+            <a href={'#' + project.slug} aria-label={project.number + ' ' + project.title + '，' + project.category}
+              aria-current={active === index ? 'location' : undefined}
+              onClick={() => setExpanded(false)}>
+              <span className="index-number">{project.number}</span>
+              <span>{indexTitles[project.slug]}</span>
+              <span className="index-preview" aria-hidden="true">
+                <img src={previewImage(project)} alt="" fetchPriority="low" decoding="async" />
+                <span>{project.title}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div className="index-progress" aria-hidden="true" />
+    </nav>
+  );
+}
+
+function DesignPage() {
+  const [active, setActive] = useState(() =>
+    Math.max(0, designProjects.findIndex(p => '#' + p.slug === window.location.hash)));
+  const [playing, setPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const host = useRef(null);
+  const animation = useRef(null);
+  useLayoutEffect(() => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const change = () => setPlaying(!reduced.matches);
+    reduced.addEventListener('change', change);
+    const target = document.getElementById(location.hash.slice(1));
+    target?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    animation.current = mountArchive(host.current, setActive, reduced);
+    return () => {
+      reduced.removeEventListener('change', change);
+      animation.current?.dispose();
+    };
+  }, []);
+  useLayoutEffect(() => animation.current?.play(playing), [playing]);
+
+  return (
+    <div className="archive" ref={host}>
+      <div id="field" aria-hidden="true"><canvas id="rays"/><canvas id="grains"/></div>
       <a className="skip-link" href="#design-content">跳到正文</a>
       <SiteHeader activeIndex={DESIGN_NAV_INDEX} floating designPage />
-      <main id="design-content" className="section-shell design-shell">
+      <main id="design-content" className="design-shell">
         <header className="design-page-heading">
-          <div className="section-label"><span>DESIGN / 设计</span><span>HAORAN LI</span></div>
+          <div className="design-byline"><i />DESIGN <span>/</span> HAORAN LI</div>
           <h1>设计作品</h1>
         </header>
-        {designProjects.map((project, index) => <DesignProject key={project.slug} project={project} eager={index === 0} />)}
-        {reservedSlots.length > 0 && (
-          <section className="design-reserved" aria-labelledby="design-reserved-title">
-            <h2 id="design-reserved-title">待补充的设计项目</h2>
-            <ol start={Number(reservedSlots[0])} role="list">
-              {reservedSlots.map(number => <li key={number}>项目 {number}</li>)}
-            </ol>
-          </section>
-        )}
-        <nav className="design-project-index" id="project-index" aria-label="设计项目快捷导航">
-          <ul role="list">
-            {designProjects.map(project => (
-              <li key={project.slug}>
-                <a href={`#${project.slug}`} aria-label={`${project.number} ${project.title}，${project.category}`}>
-                  <span className="design-index-number">{project.number}</span>
-                  <span className="design-index-preview">
-                    <span className="design-index-copy">
-                      <span className="design-index-category">{project.category}</span>
-                      <span>{project.title}</span>
-                    </span>
-                  </span>
-                </a>
-              </li>
+        <div className="design-layout">
+          <ProjectIndex active={active} />
+          <div className="works-listing">
+            {designProjects.map((project, index) => (
+              <DesignProject key={project.slug} project={project}
+                eager={location.hash ? location.hash === '#' + project.slug : index === 0} />
             ))}
-          </ul>
-        </nav>
+          </div>
+        </div>
         <footer className="design-footer">
           <a href={publicAsset('#work')}>返回 WORK / 项目 <ArrowUpRight size={14} /></a>
           <small>© 2026 LEON HAORAN LI</small>
         </footer>
       </main>
-    </>
+      <button type="button" id="motion" onClick={() => setPlaying(!playing)}
+        aria-label={playing ? '暂停动画' : '播放动画'} title={playing ? '暂停动画' : '播放动画'}>
+        {playing ? <Pause /> : <Play />}
+      </button>
+    </div>
   );
 }
 

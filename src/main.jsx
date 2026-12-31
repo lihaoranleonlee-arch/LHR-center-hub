@@ -1,14 +1,10 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountContinuum } from './continuum.js';
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail, Phone, MapPin, Sparkles, Workflow, ScanSearch, Globe2 } from 'lucide-react';
-import './style.css';
-import MicroSlats from './MicroSlats.jsx';
-import SpecularSurface from './SpecularSurface.jsx';
 import SiteHeader, { CONTACT_NAV_INDEX, publicAsset } from './SiteHeader.jsx';
 import { dCursor } from './dCursor.js';
-gsap.registerPlugin(ScrollTrigger);
+import './home.css';
 
 const githubProjects = [
   {
@@ -117,123 +113,35 @@ function App() {
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
-  useLayoutEffect(() => {
-    const root = motionRootRef.current;
-    if (!root) return undefined;
-    const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      const context = gsap.context(() => {
-        const hero = root.querySelector('.hero');
-        const heroIntro = hero?.querySelector('.hero-intro');
-        if (hero && window.scrollY < window.innerHeight * 0.6) {
-          const opening = gsap.timeline({ defaults: { ease: 'power4.out' } });
-          opening
-            .fromTo(document.querySelectorAll('.site-nav .logo, .site-nav .nav-gooey, .site-nav .nav-contact'),
-              { autoAlpha: 0, y: -24 },
-              { autoAlpha: 1, y: 0, duration: 1.15, stagger: 0.1 }, 0)
-            .fromTo(hero.querySelectorAll('.hero-meta span'),
-              { autoAlpha: 0, y: 28, letterSpacing: '0.34em' },
-              { autoAlpha: 1, y: 0, letterSpacing: '0.15em', duration: 1.05, stagger: 0.12 }, 0.18)
-            .fromTo(hero.querySelectorAll('.hero-word span'),
-              { autoAlpha: 0, yPercent: 125, scale: 0.88, rotateX: -22, transformOrigin: '50% 100%' },
-              { autoAlpha: 1, yPercent: 0, scale: 1, rotateX: 0, duration: 1.55, stagger: 0.16, ease: 'power4.out' }, 0.28)
-            .fromTo(hero.querySelector('.hero-subtitle'),
-              { autoAlpha: 0, x: -42, clipPath: 'inset(0 100% 0 0)' },
-              { autoAlpha: 1, x: 0, clipPath: 'inset(0 0% 0 0)', duration: 1.05 }, 0.82)
-            .fromTo(hero.querySelector('.hero-personal-name'),
-              { autoAlpha: 0, y: 28 },
-              { autoAlpha: 1, y: 0, duration: 1.1 }, 0.96)
-            .fromTo(heroIntro,
-              { autoAlpha: 0, x: -48, y: 38, rotateY: -7, scale: 0.96 },
-              { autoAlpha: 1, x: 0, y: 0, rotateY: 0, scale: 1, duration: 1.35, ease: 'power3.out' }, 1.18)
-            .fromTo(hero.querySelector('.hero-aside'),
-              { autoAlpha: 0, x: 44, y: 18 },
-              { autoAlpha: 1, x: 0, y: 0, duration: 1.15 }, 1.35)
-            .fromTo(hero.querySelectorAll('.hero-scroll, .hero-caption'),
-              { autoAlpha: 0, y: 14 },
-              { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12 }, 1.7);
-        }
-
-        const sections = [...root.querySelectorAll('main > section:not(.hero)')];
-        sections.forEach((section) => {
-          const isWork = section.id === 'work';
-          const title = section.querySelector('.about-copy h2, .section-title h2, .capability-heading h2, .about-skills-heading h2, .contact-main h2');
-          const label = section.querySelector('.section-label');
-          const contentSelector = [
-            '.about-layout > .about-copy', '.education-item', '.experience-entry-meta', '.experience-entry h3',
-            '.experience-copy--grid > p', '.experience-list--overseas > .experience-entry',
-            '.about-capability-card', '.metrics > div', '.toolkit-card', '.language-panel > div',
-            '.contact-main .eyebrow', '.contact-main .red-button', '.contact-aside', '.footer > *'
-          ].join(',');
-          const items = [...section.querySelectorAll(contentSelector)];
-          if (title || label || items.length) {
-            const sequence = gsap.timeline({
-              scrollTrigger: { trigger: section, start: 'top 76%', once: true },
-              defaults: { ease: 'power3.out' }
-            });
-            if (label) sequence.fromTo(label, { autoAlpha: 0, y: 18, clipPath: 'inset(0 0 100% 0)' }, { autoAlpha: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.8 }, 0);
-            if (title) sequence.fromTo(title,
-              { autoAlpha: 0, y: 96, scale: 0.9, transformOrigin: 'left 75%', clipPath: 'inset(0 0 22% 0)' },
-              { autoAlpha: 1, y: 0, scale: 1, clipPath: 'inset(0 0 0% 0)', duration: 1.28, ease: 'power4.out' }, 0.06);
-            if (items.length) sequence.fromTo(items,
-              { autoAlpha: 0, y: 36, rotateX: -3, transformPerspective: 900 },
-              { autoAlpha: 1, y: 0, rotateX: 0, duration: 0.92, stagger: { each: 0.11, from: 'start' }, clearProps: 'transform,opacity,visibility' },
-              title ? 0.62 : 0.18);
-          }
-
-          const portrait = section.querySelector('.about-portrait');
-          const portraitImage = portrait?.querySelector('img');
-          if (portraitImage) {
-            gsap.fromTo(portraitImage, { scale: 1.075 }, {
-              scale: 1,
-              duration: 1.65,
-              ease: 'power3.out',
-              immediateRender: false,
-              scrollTrigger: { trigger: portrait, start: 'top 84%', once: true },
-            });
-          }
-
-          if (isWork) {
-            section.querySelectorAll('.project-card').forEach((card, index) => {
-              const visual = card.querySelector('.project-visual-wrap');
-              const content = card.querySelector('.project-content');
-              if (visual && content) {
-                gsap.fromTo(content,
-                  { autoAlpha: 0, x: () => window.innerWidth > 850 ? (index % 2 === 0 ? 54 : -54) : 0, y: 18 },
-                  { autoAlpha: 1, x: 0, y: 0, duration: 1.1, ease: 'power3.out', clearProps: 'transform,opacity,visibility',
-                    scrollTrigger: { trigger: card, start: 'top 78%', once: true, invalidateOnRefresh: true } });
-              }
-            });
-          }
-        });
-      }, root);
-      return () => context.revert();
-    });
-    return () => media.revert();
-  }, []);
-  // Resolve shared project links after the scroll animations have registered.
-  useLayoutEffect(() => {
-    const target = document.getElementById(window.location.hash.slice(1));
-    if (target?.closest('#work')) target.scrollIntoView({ behavior: 'instant' });
-  }, []);
+  useLayoutEffect(() => mountContinuum(motionRootRef.current), []);
   return <>
-    <a className="skip-link" href="#about">跳到正文</a>
-    <SiteHeader activeIndex={activeNav} onChange={setActiveNav} floating={isFloating} />
-    <main id="top" ref={motionRootRef}>
-      <section className="hero" aria-labelledby="hero-title">
-        <MicroSlats className="hero-micro-slats" preset="swell" color="#aeb4b8" glintColor="#f0f0ec" backgroundColor="rgba(0,0,0,0)" slatWidth={7} slatHeight={18} gap={3} speed={0.38} glint={0.65} interactive cursorStrength={0.7} cursorSize={32} swirl={0.35} trail={1.1} lean={0.12}/>
-        <div className="hero-meta"><span>INDEPENDENT PRODUCT THINKER</span><span>SHENZHEN · CHINA · 2026</span></div>
-        <div className="hero-heading"><h1 className="hero-word" id="hero-title"><span>LI HAORAN’S</span><span>PERSONAL CENTER</span></h1><p className="hero-subtitle"><span>DESIGN IS</span> <strong>HOW IT WORKS.</strong></p><div className="hero-personal-name"><span>李浩然</span><small>LEON LEE</small></div></div>
-        <div className="hero-bottom"><SpecularSurface className="hero-intro" radius={14} tint="#cbd0d2" tintOpacity={0.07} blur={22} textColor="#f4f2ec" lineColor="#d8dcde" baseColor="#aeb4b8" intensity={1.15} idleIntensity={0.18} shineSize={8} shineFade={28} thickness={1.15} glow={0.9} speed={0.3} followMouse proximity={300}><p className="hero-cn">让复杂的事<br/><em>变得清晰而有用</em></p><p>李浩然 Leon · AI / 产品经理 / UX<br/>连接用户需求、产品策略与技术落地。</p><a className="red-button" href="#work">项目查看 <ArrowUpRight size={16}/></a></SpecularSurface><p className="hero-aside">DESIGN IS<br/><em>HOW IT WORKS.</em></p></div>
-        <div className="hero-footer">
-          <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={14}/></a>
-          <span className="hero-caption">USER EXPERIENCE / AI APPLICATION / PRODUCT STRATEGY</span>
-        </div>
-      </section>
+    <div id="field" aria-hidden="true"><canvas id="rays"/><canvas id="grains"/></div>
+    <div id="curtain" hidden>
+      <button id="enter" type="button">
+        <span className="emblem"><img src={publicAsset('leon-metal-logo.png')} id="mark" alt="" draggable="false"/></span>
+        <span className="invite"><span>点击进入</span><span lang="en">Click to enter</span></span>
+      </button>
+    </div>
+    <div id="content">
+      <a className="skip-link" href="#about">跳到正文</a>
+      <SiteHeader activeIndex={activeNav} onChange={setActiveNav} floating={isFloating} />
+      <main ref={motionRootRef}>
+        <section id="top" className="hero" tabIndex={-1} aria-labelledby="title">
+          <div className="center">
+            <div className="motto"><i/>DESIGN IS HOW IT WORKS.<i/></div>
+            <h1 id="title" lang="en"><span className="name">LI HAORAN’S</span> <span className="descriptor">PERSONAL CENTER</span></h1>
+            <p>让复杂的事，变得清晰而有用。</p>
+            <a className="pill" href="#work">查看项目 <ArrowUpRight size={13}/><canvas className="rim" aria-hidden="true"/></a>
+          </div>
+          <div className="foot">
+            <small><i/>SHENZHEN · CHINA · 2026</small>
+            <a className="scroll" href="#about">SCROLL TO EXPLORE <ArrowDown size={14}/></a>
+          </div>
+        </section>
       <section className="about section-shell about-page about-page-intro" id="about">
         <div className="section-label"><span>ABOUT / 关于</span><span>产品思维 / 设计背景 / 国际视野</span></div>
         <div className="about-layout">
-          <div className="about-portrait"><img src={publicAsset('leon-profile.png')} alt="李浩然个人照片" loading="lazy"/><span className="portrait-index">LEON · SHENZHEN</span></div>
+          <div className="about-portrait photo"><img src={publicAsset('leon-profile.png')} alt="李浩然个人照片" draggable="false" loading="lazy"/><canvas className="rim" aria-hidden="true"/><span className="portrait-index">LEON · SHENZHEN</span></div>
           <div className="about-copy"><h2>以设计为起点，<br/>以产品为方法，<br/><em>让 AI 真正解决问题。</em></h2><p>产品与服务设计硕士，现任职产品经理，自主完成企业协同平台产品、企业知识库产品的可操作 Demo 到验收用例的设计，具备需求分析、产品规划、国际化产品、产品资料治理及跨职能协作经验。</p><div className="contact-details"><a href="tel:+8618320761224"><Phone size={15}/> +86 183 2076 1224</a><a href="mailto:18152006434@163.com"><Mail size={15}/> 18152006434@163.com</a><span><MapPin size={15}/> 深圳，中国</span></div></div>
         </div>
         <div className="education-history">
@@ -261,15 +169,17 @@ function App() {
         </div>
       </section>
       <section className="about-continuation section-shell about-page about-page-skills capability-page moved-capabilities" id="core-capabilities">
+        <div className="sticky">
         <div className="section-label"><span>CAPABILITIES / 能力</span><span>从需求分析到产品落地</span></div>
         <div className="about-skills-heading"><p className="eyebrow">CORE CAPABILITIES</p><h2>核心能力</h2></div>
         <div className="about-capability-grid">
-          <article className="about-capability-card"><span>01 / PRODUCT DELIVERY</span><h3>企业需求与产品交付</h3><p>用户任务与业务流程梳理、需求分析、功能优先级、PRD、角色权限、状态流转、异常边界及验收用例设计。</p></article>
-          <article className="about-capability-card"><span>02 / AI APPLICATION</span><h3>AI 应用设计</h3><p>具备 Codex、Prompt、RAG 与知识库结构实践，理解来源引用、人工复核、拒答、badcase 与 AI 发布风险。</p></article>
-          <article className="about-capability-card"><span>03 / SALES & DATA</span><h3>销售协同与数据设计</h3><p>围绕客户需求、产品知识、规则选型、方案流转与反馈待办设计业务闭环，能够梳理数据字典、指标口径、埋点需求及 CRM 协同规划。</p></article>
-          <article className="about-capability-card"><span>04 / PROTOTYPE & TEAMWORK</span><h3>原型与跨职能协作</h3><p>熟悉 Figma、Miro，能够借助 AI 编程工具快速验证产品方案；具备产品、设计、研发、供应链及市场团队协作经验。</p></article>
+          <article className="about-capability-card"><i aria-hidden="true"/><span>01 / PRODUCT DELIVERY</span><h3>企业需求与产品交付</h3><p>用户任务与业务流程梳理、需求分析、功能优先级、PRD、角色权限、状态流转、异常边界及验收用例设计。</p></article>
+          <article className="about-capability-card"><i aria-hidden="true"/><span>02 / AI APPLICATION</span><h3>AI 应用设计</h3><p>具备 Codex、Prompt、RAG 与知识库结构实践，理解来源引用、人工复核、拒答、badcase 与 AI 发布风险。</p></article>
+          <article className="about-capability-card"><i aria-hidden="true"/><span>03 / SALES & DATA</span><h3>销售协同与数据设计</h3><p>围绕客户需求、产品知识、规则选型、方案流转与反馈待办设计业务闭环，能够梳理数据字典、指标口径、埋点需求及 CRM 协同规划。</p></article>
+          <article className="about-capability-card"><i aria-hidden="true"/><span>04 / PROTOTYPE & TEAMWORK</span><h3>原型与跨职能协作</h3><p>熟悉 Figma、Miro，能够借助 AI 编程工具快速验证产品方案；具备产品、设计、研发、供应链及市场团队协作经验。</p></article>
         </div>
         <div className="metrics"><div><strong>3<span>+</span></strong><small>年产品与设计经验</small></div><div><strong>02</strong><small>企业 AI 产品原型</small></div><div><strong>11</strong><small>协同平台功能模块</small></div><div><strong>IT <i>↔</i> CN</strong><small>跨文化协作视角</small></div></div>
+        </div>
       </section>
       <section className="capability-page section-shell toolkit-page" id="toolkit">
         <div className="section-label"><span>CAPABILITIES / 能力</span><span>03 / TOOLS & LANGUAGES</span></div>
@@ -356,11 +266,13 @@ function App() {
             );
           }
           const ProjectVisual = p.href ? 'a' : 'div';
-          return <article className={`project-card ${i === 0 ? 'project-featured' : ''} ${p.id === '02' ? 'project-knowledge' : ''}`} key={p.id}><div className="project-visual-wrap"><ProjectVisual className="project-visual" href={p.href} target={p.href ? '_blank' : undefined} rel={p.href ? 'noopener noreferrer' : undefined} aria-label={p.href ? `打开${p.title}在线项目` : undefined}><img src={publicAsset(p.image)} alt="" loading="lazy"/><div className="project-visual-shade"/><span className="project-kind">{p.type}</span>{p.id === '02' && <span className="project-kind project-kind--right">AI PRODUCT · INTERNAL TOOL</span>}</ProjectVisual></div><div className="project-content"><div className="project-heading"><h3>{p.title}</h3><p>{p.summary}</p></div><div className="project-detail"><p>{p.detail}</p><div className="tag-list">{p.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>{p.id === '01' && <div className="project-impact project-impact--platform"><div className="impact-kicker">IMPACT <span>/ 项目成效</span></div><div className="impact-team"><strong>12</strong><span>位销售与商务成员日常选型</span></div><div className="impact-coverage"><strong>3 条销售线</strong><span>覆盖约 20 人团队规模</span></div><div className="impact-time"><span>单次方案输出</span><div><del>2 小时</del><b>→</b><strong>20–30 分钟</strong></div></div></div>}{p.id === '02' && <div className="project-impact project-impact--knowledge"><div className="impact-kicker">IMPACT <span>/ 项目成效</span></div><div className="knowledge-reach"><div><strong>28</strong><span>位对外岗位成员与外部新客</span></div><p><b>销售 16</b><i>商务 5</i><i>产品 4</i><i>市场 3</i></p></div><div className="knowledge-coverage"><strong>双品牌 <b>×</b> 7 品类</strong><span>统一 Maxtang 与 OITECH 参数口径</span></div><div className="knowledge-proof"><div><strong>93%</strong><span>30 条产品对比问答人工复核，28 条结论正确，2 条为参数版本混淆</span></div><div><strong>98%</strong><span>AI助手回答完整率</span></div></div><div className="knowledge-onboarding"><span>新员工独立参数查阅时间</span><div><del>4 天</del><b>→</b><strong>2 天</strong></div></div></div>}</div></article>;
+          return <article className={`project-card ${i === 0 ? 'project-featured' : ''} ${p.id === '02' ? 'project-knowledge' : ''}`} key={p.id}><div className="project-visual-wrap"><ProjectVisual className="project-visual" href={p.href} target={p.href ? '_blank' : undefined} rel={p.href ? 'noopener noreferrer' : undefined} aria-label={p.href ? `打开${p.title}在线项目` : undefined}><img src={publicAsset(p.image)} width={p.id === '01' ? 4386 : 8320} height={p.id === '01' ? 2267 : 4299} alt="" loading="lazy"/><div className="project-visual-shade"/><span className="project-kind">{p.type}</span>{p.id === '02' && <span className="project-kind project-kind--right">AI PRODUCT · INTERNAL TOOL</span>}</ProjectVisual></div><div className="project-content"><div className="project-heading"><h3>{p.title}</h3><p>{p.summary}</p></div><div className="project-detail"><p>{p.detail}</p><div className="tag-list">{p.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>{p.id === '01' && <div className="project-impact project-impact--platform"><div className="impact-kicker">IMPACT <span>/ 项目成效</span></div><div className="impact-team"><strong>12</strong><span>位销售与商务成员日常选型</span></div><div className="impact-coverage"><strong>3 条销售线</strong><span>覆盖约 20 人团队规模</span></div><div className="impact-time"><span>单次方案输出</span><div><del>2 小时</del><b>→</b><strong>20–30 分钟</strong></div></div></div>}{p.id === '02' && <div className="project-impact project-impact--knowledge"><div className="impact-kicker">IMPACT <span>/ 项目成效</span></div><div className="knowledge-reach"><div><strong>28</strong><span>位对外岗位成员与外部新客</span></div><p><b>销售 16</b><i>商务 5</i><i>产品 4</i><i>市场 3</i></p></div><div className="knowledge-coverage"><strong>双品牌 <b>×</b> 7 品类</strong><span>统一 Maxtang 与 OITECH 参数口径</span></div><div className="knowledge-proof"><div><strong>93%</strong><span>30 条产品对比问答人工复核，28 条结论正确，2 条为参数版本混淆</span></div><div><strong>98%</strong><span>AI助手回答完整率</span></div></div><div className="knowledge-onboarding"><span>新员工独立参数查阅时间</span><div><del>4 天</del><b>→</b><strong>2 天</strong></div></div></div>}</div></article>;
         })}</div>
       </section>
-      <section className="contact-section" id="contact"><div className="contact-inner"><div className="section-label"><span>04 — WHAT'S NEXT</span></div><div className="contact-main"><p className="eyebrow">下一个好产品，从一次对话开始。</p><h2>有个产品问题，<br/><em>值得一起解决？</em></h2><a className="red-button" href="mailto:18152006434@163.com">给我写邮件 <ArrowUpRight size={17}/></a><p className="contact-aside">AI PRODUCT<br/>PRODUCT STRATEGY<br/>EXPERIENCE DESIGN</p></div><footer className="footer"><a className="logo" href="#top"><img src={publicAsset('leon-metal-logo.png')} alt=""/><small>HAORAN LI<br/>PRODUCT · AI · DESIGN</small></a><p>构建舒适的体验，设计有用的产品</p><a href="mailto:18152006434@163.com">18152006434@163.com <ArrowUpRight size={14}/></a><small>© 2026 LEON HAORAN LI</small></footer></div></section>
-    </main>
+      <section className="contact-section" id="contact"><div className="contact-inner"><div className="section-label"><span>04 — WHAT'S NEXT</span></div><div className="contact-main"><p className="eyebrow">下一个好产品，从一次对话开始。</p><h2>有个产品问题，<br/><em>值得一起解决？</em></h2><a className="red-button" href="mailto:18152006434@163.com">给我写邮件 <ArrowUpRight size={17}/></a><p className="contact-aside"><span>AI PRODUCT</span><span>PRODUCT STRATEGY</span><span>EXPERIENCE DESIGN</span></p></div><footer className="footer"><a className="logo" href="#top"><img src={publicAsset('leon-metal-logo.png')} alt=""/><small>HAORAN LI<br/>PRODUCT · AI · DESIGN</small></a><p>构建舒适的体验，设计有用的产品</p><a href="mailto:18152006434@163.com">18152006434@163.com <ArrowUpRight size={14}/></a><small>© 2026 LEON HAORAN LI</small></footer></div></section>
+      </main>
+      <button type="button" id="motion" aria-label="暂停动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5V19 M16 5V19" strokeWidth="2.5"/></svg></button>
+    </div>
   </>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
